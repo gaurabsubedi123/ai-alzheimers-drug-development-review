@@ -221,6 +221,7 @@ def main():
     N = {}
 
     target_stage = in_stage(res, "Target Identification") | in_stage(res, "Target Validation")
+    N["target papers"] = int(target_stage.sum())
     N["target papers tested in a living system"] = int((res[target_stage].level >= 3).sum())
     N["  of which in an animal"] = int((res[target_stage].level == 4).sum())
     cadro_table, top, N["therapeutic papers with a CADRO category"] = targets(x, res, same_study)

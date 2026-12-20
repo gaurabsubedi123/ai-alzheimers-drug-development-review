@@ -1,11 +1,11 @@
-SUPPLEMENTARY FILE S3  |  Method name normalisation and family assignments
+SUPPLEMENTARY FILE S3  |  Method name normalization and family assignments
 Artificial intelligence across the Alzheimer's disease drug development pipeline
 
 ============================================================================
-PART 1.  METHOD NAME NORMALISATION  (main text Section 2.7; Supplementary File S4, Section S4.8)
+PART 1.  METHOD NAME NORMALIZATION  (main text Section 2.7; Supplementary File S4, Section S4.8)
 ============================================================================
 
-Free-text method names reported in field B1 were normalised before counting:
+Free-text method names reported in field B1 were normalized before counting:
 
   1.  case folded
   2.  parenthetical abbreviations removed      "Support Vector Machines (SVM)"
@@ -23,7 +23,7 @@ error in a review of this kind.
 
 ALIAS LIST
 
-    normalised form              counted as
+    normalized form              counted as
     ----------------------------------------------------
     random forest                random forest
     rf                           random forest

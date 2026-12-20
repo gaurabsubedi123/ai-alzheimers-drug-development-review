@@ -46,6 +46,7 @@ GNN + transformer share of method use %,4.1
 search1: computational only %,61
 search2_pmc: computational only %,48
 search2_by_hand: computational only %,61
+target papers,267.0
 target papers tested in a living system,114.0
   of which in an animal,58.0
 therapeutic papers with a CADRO category,362.0

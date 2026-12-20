@@ -43,7 +43,7 @@ DRUG-DEVELOPMENT BLOCK
 
 NOTE.  Six of the twelve AI terms were inactive in this run. Re-running the
 same query with all twelve active returns 235 records rather than 172, a 27
-per cent shortfall. Search 2 was designed to correct this.
+percent shortfall. Search 2 was designed to correct this.
 
 A date restriction of 2023 onward was applied after retrieval, reducing the
 172 records to the 131 papers carried forward.

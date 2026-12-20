@@ -33,8 +33,8 @@ ALIAS LIST
     lr                           logistic regression
 
 The three methods reported in the Abstract and in Section 3.7 were counted this
-way: random forest 536 papers (32 per cent of 1,672), support vector machine
-420 (25 per cent), logistic regression 321 (19 per cent).
+way: random forest 536 papers (32 percent of 1,672), support vector machine
+420 (25 percent), logistic regression 321 (19 percent).
 
 Regenerate with:  python analysis/counts.py   (code repository)
 

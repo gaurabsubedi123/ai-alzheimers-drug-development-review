@@ -1,0 +1,60 @@
+drug,class
+baricitinib,anti-inflammatory
+celecoxib,anti-inflammatory
+dexamethasone,anti-inflammatory
+ibuprofen,anti-inflammatory
+naproxen,anti-inflammatory
+ruxolitinib,anti-inflammatory
+tofacitinib,anti-inflammatory
+dasatinib,cancer
+doxorubicin,cancer
+paclitaxel,cancer
+tamoxifen,cancer
+vincristine,cancer
+metformin,metabolic
+pioglitazone,metabolic
+apomorphine,nervous system
+aripiprazole,nervous system
+atomoxetine,nervous system
+cabergoline,nervous system
+carbamazepine,nervous system
+carbidopa,nervous system
+chlorpromazine,nervous system
+clozapine,nervous system
+dextromethorphan,nervous system
+duloxetine,nervous system
+fluoxetine,nervous system
+gabapentin,nervous system
+haloperidol,nervous system
+levetiracetam,nervous system
+olanzapine,nervous system
+phenobarbital,nervous system
+phenytoin,nervous system
+pramipexole,nervous system
+primidone,nervous system
+quetiapine,nervous system
+risperidone,nervous system
+ropinirole,nervous system
+sertraline,nervous system
+tolcapone,nervous system
+topiramate,nervous system
+tramadol,nervous system
+trifluoperazine,nervous system
+valproic acid,nervous system
+ceftriaxone,other
+melatonin,other
+miconazole,other
+minocycline,other
+pantoprazole,other
+sirolimus,other
+aspirin,vascular
+atenolol,vascular
+atorvastatin,vascular
+enalapril,vascular
+furosemide,vascular
+lisinopril,vascular
+losartan,vascular
+minoxidil,vascular
+pravastatin,vascular
+sildenafil,vascular
+simvastatin,vascular

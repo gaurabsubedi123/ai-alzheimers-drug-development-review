@@ -43,6 +43,9 @@ biomarker papers using Tree ensemble / ensemble,526
 biomarker papers using Transformer / LLM,51
 biomarker papers using Graph neural network,47
 GNN + transformer share of method use %,4.1
+graph/KG % of Drug Repurposing / Repositioning papers,17
+graph/KG % of Biomarker Discovery papers,4
+stage with the highest graph/KG share (over 100 papers),Drug Repurposing / Repositioning
 search1: computational only %,61
 search2_pmc: computational only %,48
 search2_by_hand: computational only %,61
@@ -56,6 +59,9 @@ papers naming a novel compound (therapeutic),110.0
   novel compound tested in cells,35.0
   novel compound tested in an animal,23.0
   novel compound tested in people,0.0
+convergent drugs (3+ papers),59.0
+  acting on the nervous system,28.0
+"  vascular, metabolic or anti-inflammatory",20.0
 ADNI % of papers 2021,42.0
 ADNI % of papers 2025,27.0
 biomarker papers with human evidence,186.0

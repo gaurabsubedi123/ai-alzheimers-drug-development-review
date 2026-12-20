@@ -135,6 +135,20 @@ def biomarker_methods(sm, res, N):
     N["GNN + transformer share of method use %"] = pct(gnn_tf, len(pairs), 1)
 
 
+def graph_shares(sm, res, N):
+    """Share of the papers in each large stage that used a graph or knowledge-graph method."""
+    graph = sm[sm.family.isin({"Graph neural network", "Knowledge graph / embedding"})]
+    shares = {}
+    for stage in STAGES:
+        ids = set(res[in_stage(res, stage)].pmid)
+        if len(ids) > 100:
+            used = graph[(graph.stage.str.strip() == stage) & graph.pmid.isin(ids)].pmid.nunique()
+            shares[stage] = pct(used, len(ids))
+    for stage in ["Drug Repurposing / Repositioning", "Biomarker Discovery"]:
+        N[f"graph/KG % of {stage} papers"] = shares[stage]
+    N["stage with the highest graph/KG share (over 100 papers)"] = max(shares, key=shares.get)
+
+
 def method_numbers(x, res, N):
     names = method_names(x, res)
     for name in ["random forest", "support vector machine", "logistic regression"]:
@@ -144,6 +158,7 @@ def method_numbers(x, res, N):
     families = sm.groupby("pmid").family.apply(set)
     family_trends(res.pmid.map(lambda p: families.get(p, set())), res, N)
     biomarker_methods(sm, res, N)
+    graph_shares(sm, res, N)
 
 
 def route_numbers(res, N):

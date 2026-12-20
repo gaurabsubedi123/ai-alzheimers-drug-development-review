@@ -135,7 +135,22 @@ def drugs(x, res, same_study):
     numbers = {"compound mentions": len(dl), "approved or in trials : novel": ratio}
     dl = dl[dl.pmid.isin(set(res.pmid))]
     numbers.update(novel_compounds(dl, res))
-    return convergence_table(dl, res, same_study), numbers
+    convergence = convergence_table(dl, res, same_study)
+    numbers.update(drug_classes(convergence))
+    return convergence, numbers
+
+
+def drug_classes(convergence):
+    """Therapeutic class of each convergent drug, from the hand-assigned list in data/."""
+    classes = pd.read_csv(DATA / "repurposing_drug_classes.csv").set_index("drug")["class"]
+    counts = convergence.drug.map(classes).value_counts()
+    return {
+        "convergent drugs (3+ papers)": len(convergence),
+        "  acting on the nervous system": int(counts.get("nervous system", 0)),
+        "  vascular, metabolic or anti-inflammatory": int(
+            sum(counts.get(c, 0) for c in ("vascular", "metabolic", "anti-inflammatory"))
+        ),
+    }
 
 
 def keyword_table(res, text, compiled, by_stage=()):

@@ -20,7 +20,7 @@ paper and in Supplementary File S4.
 | `data/raw/` | Pipeline output: both search exports, the screening output (`screen_results.zip`), the extraction (`extraction_2294.xlsx` and the per-paper JSON in `extraction_json.zip`), duplicate pairs, and the lists of excluded, unparseable and unobtainable papers |
 | `data/rescreen_32k/` | The December 2026 re-screen of the 25 papers the server cut to 32,770 tokens, with ten controls |
 | `data/hand_checks/` | The hand checks of the model's answers, one file per check (raters by initials) |
-| `data/` | Search strings, method aliases, search route of each paper, the 2026 pipeline shares by CADRO category, and the randomized trials behind Table 3 |
+| `data/` | Search strings, method aliases, search route of each paper, the 2026 pipeline shares by CADRO category, the randomized trials behind Table 3, and the class of each drug named by three or more repurposing papers |
 | `analysis/` | Analysis scripts (below) |
 | `notebooks/analysis.ipynb` | The whole analysis in one place, with tables, figures and a check against the paper and S4 |
 | `results/` | Tables and figures written by the scripts |

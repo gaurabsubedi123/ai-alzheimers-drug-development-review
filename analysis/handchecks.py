@@ -75,7 +75,7 @@ def corrected_share(samples, tested, papers, draws=200_000, seed=1):
     )
     point = tested / papers * cy / ny + (1 - tested / papers) * tn / nn
     lo, hi = np.percentile(share, [2.5, 97.5])
-    return f"{cy}/{ny}", f"{tn}/{nn}", round(100 * point, 1), round(100 * lo, 1), round(100 * hi, 1)
+    return f"{cy}/{ny}", f"{tn}/{nn}", round(100 * point, 3), round(100 * lo, 3), round(100 * hi, 3)
 
 
 def sample1(model):

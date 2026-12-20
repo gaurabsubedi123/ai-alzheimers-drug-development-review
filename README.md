@@ -42,6 +42,7 @@ python venues.py       # journals of the 126 unobtainable papers
 python quality.py      # completeness of the extraction records
 python robustness.py   # main finding by search route and without biomarker-only papers
 python handchecks.py   # agreement with the hand checks, 95% intervals -> results/corrected_share.csv
+python extval.py       # validation on a separate existing human cohort -> results/extval.csv
 ```
 
 Or open `notebooks/analysis.ipynb` and run all cells. The last two cells check the
@@ -66,6 +67,7 @@ computed numbers against the values quoted in the paper and in S4.
 | S4.5 de-duplication | `dedup.py` | `data/dedup_decisions.csv` |
 | S4.6 extraction calls and completeness | `flow.py`, `quality.py` | `results/flow.csv`, printed |
 | S4.9, S4.10 hand checks and keyword rules; corrected living-system share | `handchecks.py` | printed; `results/corrected_share.csv` |
+| S4.7.1 validation on a separate existing human cohort | `extval.py` | `results/extval.csv` |
 | S4.11 robustness | `robustness.py` | `results/robustness.csv` |
 
 ## Notes

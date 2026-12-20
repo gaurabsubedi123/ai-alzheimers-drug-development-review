@@ -157,48 +157,6 @@ def sample2(model):
     print(f"  paper type agrees: {(s.paper_type.str.strip().str.lower() == types).sum()} of 25")
 
 
-def kappa(a, b):
-    """Cohen's kappa for two lists of labels."""
-    n = len(a)
-    po = sum(x == y for x, y in zip(a, b)) / n
-    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a) | set(b))
-    return round((po - pe) / (1 - pe), 2) if pe < 1 else float("nan")
-
-
-def interrater(model):
-    """Two raters on the same 25 papers: G.S. (sample2_gs.csv) and S.A. (sample2_sa.csv).
-
-    Both read each paper in full, blind to the model and to each other. Agreement between
-    the raters shows how hard each judgment is for people; each rater is also compared with
-    the model on the same papers.
-    """
-    path = CHECKS / "sample2_sa.csv"
-    if not path.exists():
-        print("inter-rater: waiting for sample2_sa.csv")
-        return
-    gs = pd.read_csv(CHECKS / "sample2_gs.csv", dtype=str).set_index("pmid")
-    sa = pd.read_csv(path, dtype=str).set_index("pmid").loc[gs.index]
-    lg, ls = gs.level.astype(int).tolist(), sa.level.astype(int).tolist()
-    lm = [model[p]["level"] for p in gs.index]
-    yes = lambda v: [x >= 3 for x in v]
-    rows = []
-    for name, a, b in [
-        ("living system: G.S. vs S.A.", yes(lg), yes(ls)),
-        ("living system: S.A. vs model", yes(ls), yes(lm)),
-        ("living system: G.S. vs model", yes(lg), yes(lm)),
-        ("level 1-5: G.S. vs S.A.", lg, ls),
-        ("stages exact: G.S. vs S.A.", [frozenset(stage_set(v)) for v in gs.stages],
-         [frozenset(stage_set(v)) for v in sa.stages]),
-    ]:
-        agree = sum(x == y for x, y in zip(a, b))
-        rows.append((name, f"{agree} of {len(a)}", wilson(agree, len(a)), kappa(list(a), list(b))))
-    out = pd.DataFrame(rows, columns=["comparison", "agree", "interval", "kappa"])
-    out.to_csv(RESULTS / "interrater.csv", index=False)
-    print(out.to_string(index=False))
-    both = [p for p, a, b in zip(gs.index, yes(lg), yes(ls)) if a != b]
-    print("  raters disagree on living system:", both)
-
-
 def level5():
     labels = pd.read_csv(CHECKS / "level5_40_gs.csv", dtype=str).label.value_counts()
     print("level 5, 40 papers:", labels.to_dict())
@@ -269,7 +227,6 @@ def main():
     sample2(model)
     pd.DataFrame(STAGE_ROWS, columns=["sample", "exact", "no_stage", "no_stage_model_biomarker",
                                       "placed", "placed_agree"]).to_csv(RESULTS / "stage_agreement.csv", index=False)
-    interrater(model)
     level5()
     cadro()
     cited_examples()

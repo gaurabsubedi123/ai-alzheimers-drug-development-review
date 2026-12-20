@@ -6,9 +6,10 @@ the rules' answers were opened. The model's answers come from the extraction rec
 
 import math
 
+import numpy as np
 import pandas as pd
 
-from common import DATA, STAGES, extraction_records
+from common import DATA, RESULTS, STAGES, extraction_records
 
 CHECKS = DATA / "hand_checks"
 NO_STAGE = "none (not drug development)"
@@ -51,6 +52,32 @@ def binary_scores(human, model):
     }
 
 
+def counts(human, model):
+    """Model-yes papers a rater confirmed, and model-no papers a rater found tested."""
+    yes = [h for h, m in zip(human, model) if m]
+    no = [h for h, m in zip(human, model) if not m]
+    return sum(yes), len(yes), sum(no), len(no)
+
+
+def corrected_share(samples, tested, papers, draws=200_000, seed=1):
+    """Share of papers tested in a living system after allowing for the model's errors.
+
+    share = p * (confirmed among model-yes) + (1 - p) * (tested among model-no), where p is
+    the recorded share. Both hand-check samples are random within the model's yes and no
+    groups, so their rates can be combined. The 95% interval comes from Jeffreys beta draws
+    for p and for both rates.
+    """
+    cy, ny, tn, nn = (sum(s[i] for s in samples) for i in range(4))
+    rng = np.random.default_rng(seed)
+    p = rng.beta(tested + 0.5, papers - tested + 0.5, draws)
+    share = p * rng.beta(cy + 0.5, ny - cy + 0.5, draws) + (1 - p) * rng.beta(
+        tn + 0.5, nn - tn + 0.5, draws
+    )
+    point = tested / papers * cy / ny + (1 - tested / papers) * tn / nn
+    lo, hi = np.percentile(share, [2.5, 97.5])
+    return f"{cy}/{ny}", f"{tn}/{nn}", round(100 * point, 1), round(100 * lo, 1), round(100 * hi, 1)
+
+
 def sample1(model):
     """First rater: 20 included papers (Y/N/? and one stage number) and 10 rejected ones."""
     s = pd.read_csv(CHECKS / "sample1_sa.csv", dtype=str)
@@ -63,7 +90,9 @@ def sample1(model):
         n > 0 and STAGES_BY_NUMBER[n] in model[p]["stages"] for n, p in zip(number, inc.pmid)
     ]
     correct = (exc.should_include == "N").sum()
+    SUMMARY["cards"] = counts(human, calls)
     print("first sample:", binary_scores(human, calls))
+    print(f"  stage interval: {wilson(sum(stage_ok), len(inc))}")
     print(f"  stage agrees: {sum(stage_ok)} of {len(inc)}; no stage: {(number == 0).sum()}")
     print(f"  rejections confirmed: {correct} of {len(exc)}, interval {wilson(correct, len(exc))}")
 
@@ -94,6 +123,7 @@ def sample2(model):
     first = pd.read_csv(CHECKS / "sample2_gs_first_pass.csv", dtype=str)
     human, ours = s.level.astype(int), s.pmid.map(lambda p: model[p]["level"])
     print("second sample:", binary_scores((human >= 3).tolist(), (ours >= 3).tolist()))
+    SUMMARY["full"] = counts((human >= 3).tolist(), (ours >= 3).tolist())
     before = first.level.astype(int) >= 3
     print(f"  living-system accuracy before correction: {((before) == (ours >= 3)).mean():.2f}")
     within_one = ((human - ours).abs() <= 1).sum()
@@ -101,7 +131,7 @@ def sample2(model):
     theirs = s.pmid.map(lambda p: {x.lower() for x in model[p]["stages"]})
     same = sum(stage_set(a) == b for a, b in zip(s.stages, theirs))
     none = s.stages.map(lambda v: NO_STAGE in stage_set(v)).sum()
-    print(f"  stages exact: {same} of 25; no stage: {none}")
+    print(f"  stages exact: {same} of 25, interval {wilson(same, 25)}; no stage: {none}")
     types = s.pmid.map(lambda p: model[p]["paper_type"].lower())
     print(f"  paper type agrees: {(s.paper_type.str.strip().str.lower() == types).sum()} of 25")
 
@@ -113,7 +143,8 @@ def level5():
 
 def cadro():
     verdict = pd.read_csv(CHECKS / "cadro_rule_30.csv", dtype=str).verdict.str.strip().str.upper()
-    print(f"CADRO rule correct: {(verdict == 'Y').sum()} of {len(verdict)}")
+    ok = (verdict == "Y").sum()
+    print(f"CADRO rule correct: {ok} of {len(verdict)}, interval {wilson(ok, len(verdict))}")
 
 
 def cited_examples():
@@ -146,6 +177,28 @@ def keyword_rules():
     print(pd.DataFrame(rows).to_string(index=False))
 
 
+SUMMARY = {}
+
+
+def corrected():
+    """The recorded living-system share corrected for the errors both hand checks found."""
+    n = pd.read_csv(RESULTS / "numbers.csv").set_index("number").value
+    tested, papers = int(n["living system (levels 3-5)"]), int(n["original research"])
+    rows = []
+    for name, samples in [
+        ("cards", [SUMMARY["cards"]]),
+        ("full reading", [SUMMARY["full"]]),
+        ("both", [SUMMARY["cards"], SUMMARY["full"]]),
+    ]:
+        rows.append((name, *corrected_share(samples, tested, papers)))
+    out = pd.DataFrame(
+        rows,
+        columns=["sample", "model_yes_confirmed", "model_no_tested", "share_pct", "low", "high"],
+    )
+    out.to_csv(RESULTS / "corrected_share.csv", index=False)
+    print(out.to_string(index=False))
+
+
 def main():
     model = model_answers()
     sample1(model)
@@ -154,6 +207,7 @@ def main():
     cadro()
     cited_examples()
     keyword_rules()
+    corrected()
 
 
 if __name__ == "__main__":

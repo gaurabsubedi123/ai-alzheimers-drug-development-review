@@ -94,6 +94,10 @@ def sample1(model):
     print("first sample:", binary_scores(human, calls))
     print(f"  stage interval: {wilson(sum(stage_ok), len(inc))}")
     print(f"  stage agrees: {sum(stage_ok)} of {len(inc)}; no stage: {(number == 0).sum()}")
+    placed = [(n, p) for n, p in zip(number, inc.pmid) if n > 0]
+    none_bio = sum("Biomarker Discovery" in model[p]["stages"] for n, p in zip(number, inc.pmid) if n == 0)
+    STAGE_ROWS.append(("cards", f"{sum(stage_ok)} of {len(inc)}", int((number == 0).sum()), none_bio,
+                       len(placed), sum(STAGES_BY_NUMBER[n] in model[p]["stages"] for n, p in placed)))
     print(f"  rejections confirmed: {correct} of {len(exc)}, interval {wilson(correct, len(exc))}")
 
 
@@ -132,8 +136,67 @@ def sample2(model):
     same = sum(stage_set(a) == b for a, b in zip(s.stages, theirs))
     none = s.stages.map(lambda v: NO_STAGE in stage_set(v)).sum()
     print(f"  stages exact: {same} of 25, interval {wilson(same, 25)}; no stage: {none}")
+    pairs = [(stage_set(a), b) for a, b in zip(s.stages, theirs)]
+    placed = [(a, b) for a, b in pairs if NO_STAGE not in a]
+    none_bio = sum("biomarker discovery" in b for a, b in pairs if NO_STAGE in a)
+    shared = sum(bool(a & b) for a, b in placed)
+    STAGE_ROWS.append(("full reading", f"{same} of 25", int(none), none_bio, len(placed), shared))
+    differ = [(a, b) for a, b in placed if a != b]
+    print(f"  placed in a stage: {len(placed)}, a stage in common: {shared}; not exact: "
+          f"rater listed more {sum(b < a for a, b in differ)}, model listed more "
+          f"{sum(a < b for a, b in differ)}, a stage differs {sum(not (a < b or b < a) for a, b in differ)}")
+    fixes = pd.read_csv(CHECKS / "sample2_gs_corrections.csv", dtype=str)
+    typed = s.set_index("pmid").stages.copy()
+    for f in fixes[fixes.field == "stages"].itertuples():
+        typed[f.pmid] = f.as_typed
+    before = sum(bool(stage_set(typed[p]) & b) for p, b in zip(s.pmid, theirs)
+                 if NO_STAGE not in stage_set(typed[p]))
+    print(f"  corrected after scoring (spelling only): {len(fixes)}; as typed: a stage in common "
+          f"{before} of {len(placed)}")
     types = s.pmid.map(lambda p: model[p]["paper_type"].lower())
     print(f"  paper type agrees: {(s.paper_type.str.strip().str.lower() == types).sum()} of 25")
+
+
+def kappa(a, b):
+    """Cohen's kappa for two lists of labels."""
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a) | set(b))
+    return round((po - pe) / (1 - pe), 2) if pe < 1 else float("nan")
+
+
+def interrater(model):
+    """Two raters on the same 25 papers: G.S. (sample2_gs.csv) and S.A. (sample2_sa.csv).
+
+    Both read each paper in full, blind to the model and to each other. Agreement between
+    the raters shows how hard each judgment is for people; each rater is also compared with
+    the model on the same papers.
+    """
+    path = CHECKS / "sample2_sa.csv"
+    if not path.exists():
+        print("inter-rater: waiting for sample2_sa.csv")
+        return
+    gs = pd.read_csv(CHECKS / "sample2_gs.csv", dtype=str).set_index("pmid")
+    sa = pd.read_csv(path, dtype=str).set_index("pmid").loc[gs.index]
+    lg, ls = gs.level.astype(int).tolist(), sa.level.astype(int).tolist()
+    lm = [model[p]["level"] for p in gs.index]
+    yes = lambda v: [x >= 3 for x in v]
+    rows = []
+    for name, a, b in [
+        ("living system: G.S. vs S.A.", yes(lg), yes(ls)),
+        ("living system: S.A. vs model", yes(ls), yes(lm)),
+        ("living system: G.S. vs model", yes(lg), yes(lm)),
+        ("level 1-5: G.S. vs S.A.", lg, ls),
+        ("stages exact: G.S. vs S.A.", [frozenset(stage_set(v)) for v in gs.stages],
+         [frozenset(stage_set(v)) for v in sa.stages]),
+    ]:
+        agree = sum(x == y for x, y in zip(a, b))
+        rows.append((name, f"{agree} of {len(a)}", wilson(agree, len(a)), kappa(list(a), list(b))))
+    out = pd.DataFrame(rows, columns=["comparison", "agree", "interval", "kappa"])
+    out.to_csv(RESULTS / "interrater.csv", index=False)
+    print(out.to_string(index=False))
+    both = [p for p, a, b in zip(gs.index, yes(lg), yes(ls)) if a != b]
+    print("  raters disagree on living system:", both)
 
 
 def level5():
@@ -178,6 +241,7 @@ def keyword_rules():
 
 
 SUMMARY = {}
+STAGE_ROWS = []
 
 
 def corrected():
@@ -203,6 +267,9 @@ def main():
     model = model_answers()
     sample1(model)
     sample2(model)
+    pd.DataFrame(STAGE_ROWS, columns=["sample", "exact", "no_stage", "no_stage_model_biomarker",
+                                      "placed", "placed_agree"]).to_csv(RESULTS / "stage_agreement.csv", index=False)
+    interrater(model)
     level5()
     cadro()
     cited_examples()

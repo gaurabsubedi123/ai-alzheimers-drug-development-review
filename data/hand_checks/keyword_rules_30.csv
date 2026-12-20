@@ -1,0 +1,121 @@
+field,row,pmid,rater,rules
+Datasets,1,40325957,0,0
+Datasets,2,34993477,4 9,4 9
+Datasets,3,39882957,0,0
+Datasets,4,35105355,3 9,3 9
+Datasets,5,37746151,0,0
+Datasets,6,38692009,3 13,3 13
+Datasets,7,40030727,0,0
+Datasets,8,37800601,0,0
+Datasets,9,36988434,1,1
+Datasets,10,40040908,1,1
+Datasets,11,38409350,15,15
+Datasets,12,40313288,15,0
+Datasets,13,33617991,1,1
+Datasets,14,40287423,0,0
+Datasets,15,36093699,0,0
+Datasets,16,39936291,0,0
+Datasets,17,33884402,1,1
+Datasets,18,41059393,1 6,1 6
+Datasets,19,37954904,1 5 6 7,1 5 6 7
+Datasets,20,37106470,0,0
+Datasets,21,36348974,16,0
+Datasets,22,41137623,0,0
+Datasets,23,39407312,0,0
+Datasets,24,39969227,0,0
+Datasets,25,41406575,7,7
+Datasets,26,37361261,16,0
+Datasets,27,37014553,0,0
+Datasets,28,36191353,1,1
+Datasets,29,39532828,2,2
+Datasets,30,34719488,1,1
+Modalities,1,37815677,5,5
+Modalities,2,35966794,5,5
+Modalities,3,40667664,1,1 10
+Modalities,4,37665736,1 5 10,1
+Modalities,5,37522278,1 2 10,1 2 10
+Modalities,6,36057825,2 10,2 10
+Modalities,7,34027015,1 10,1 10
+Modalities,8,34330087,1,1
+Modalities,9,37842810,5 10,5 10
+Modalities,10,40287491,5,5
+Modalities,11,34889152,6,6
+Modalities,12,37163135,5,5
+Modalities,13,34566600,1 6 10,1 6 10
+Modalities,14,41460031,5,5
+Modalities,15,36096822,2 5,2 10
+Modalities,16,37926392,5 10,5 10
+Modalities,17,34102381,5 6,6 10
+Modalities,18,39131392,3 10,3 5
+Modalities,19,37998721,5,5
+Modalities,20,37221202,8 10,8
+Modalities,21,38746086,2 4 7,2 4 7
+Modalities,22,36419870,1 5 10,10
+Modalities,23,40037790,1,1
+Modalities,24,33617991,1 2,1 2
+Modalities,25,40676895,1 4,1 4
+Modalities,26,39927859,5,5
+Modalities,27,37735259,2 10,2 10
+Modalities,28,39920001,1 10,1 10
+Modalities,29,35429343,0,3 10
+Modalities,30,35705601,1 8 10,1
+Limitations,1,38087949,1 5 0,1 5
+Limitations,2,35592700,8 6 1,1
+Limitations,3,36523958,2 4 5 1,1
+Limitations,4,39711724,1 2 5 6 7 0,2
+Limitations,5,37808092,0 6,0
+Limitations,6,38082672,8,0
+Limitations,7,39704342,0 1 8,5
+Limitations,8,33936168,0 1 2 3,0
+Limitations,9,37250495,0 4,4
+Limitations,10,39325274,0 8,8
+Limitations,11,35950091,5 6,0
+Limitations,12,40042417,3 5 6 7 0,0
+Limitations,13,38635981,0 3 6,2 4 6 9
+Limitations,14,39040060,3,0
+Limitations,15,40088886,1 2 5 6 0,1
+Limitations,16,36178715,5,5
+Limitations,17,38672055,1 0,0
+Limitations,18,35388080,5 7,0
+Limitations,19,36357491,1 7 9,1 9
+Limitations,20,38633564,0 2,2
+Limitations,21,40329245,3 5 6 0,5
+Limitations,22,36059957,1 2 3,2
+Limitations,23,34127064,5 6 7,2 5
+Limitations,24,41265341,3 6,0
+Limitations,25,36419870,5 6 9 0,5 6 9
+Limitations,26,37420280,5 6 0,0
+Limitations,27,36879885,3 6 0,0
+Limitations,28,41296471,0 4 5 6,4
+Limitations,29,33884402,2 5 6 7,2 4 6
+Limitations,30,38712667,5 6 7 0,5
+Trial tasks,1,33707488,1,0
+Trial tasks,2,35831715,2,0
+Trial tasks,3,39490065,1 0,1
+Trial tasks,4,35185520,1,1
+Trial tasks,5,40088886,1,1
+Trial tasks,6,36381988,2,2
+Trial tasks,7,40564976,1,1
+Trial tasks,8,41034564,1 3,1
+Trial tasks,9,39830185,2,0
+Trial tasks,10,38050112,1,1
+Trial tasks,11,35393421,1 2,2
+Trial tasks,12,40971323,1,3
+Trial tasks,13,38057571,1,1
+Trial tasks,14,39193492,2 4,2 4
+Trial tasks,15,41049748,1,1 3
+Trial tasks,16,37350880,2 5,5
+Trial tasks,17,37811490,1,1
+Trial tasks,18,37872457,0 1 3,0
+Trial tasks,19,40774097,1 2,1 2
+Trial tasks,20,39535490,1,1
+Trial tasks,21,40829688,1,0
+Trial tasks,22,39081615,1,1 3
+Trial tasks,23,40621876,3,0
+Trial tasks,24,40132145,2 4,1 4
+Trial tasks,25,40655923,1,1
+Trial tasks,26,34095821,1 5,0
+Trial tasks,27,40709302,5 2,0
+Trial tasks,28,40042496,4,1 4 6
+Trial tasks,29,40740514,1 3,1
+Trial tasks,30,40385397,5 0,0

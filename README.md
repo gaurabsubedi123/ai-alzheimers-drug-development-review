@@ -1,0 +1,87 @@
+# AI across the Alzheimer's disease drug development pipeline
+
+Data and code for the systematic review *Artificial intelligence across the Alzheimer's
+disease drug development pipeline* (Arjyal, Subedi, Fonseca, Cummings; submitted to
+*Alzheimer's & Dementia: Translational Research & Clinical Interventions*).
+
+We searched PubMed for AI studies in Alzheimer's disease published 2021–2025. A language
+model (qwen3.8:27b, temperature 0, run locally through Ollama) screened the full texts and
+filled a 50-field record per paper. This repository holds the pipeline that was run, its
+output, and the code that turns that output into every table, figure and number in the
+paper and in Supplementary File S4.
+
+## Contents
+
+| Folder | What is in it |
+|---|---|
+| `pipeline/` | The search, download, screen and extraction scripts that were run (see `pipeline/README.md`) |
+| `prompts/` | The screening prompt and the extraction prompts, exactly as run |
+| `schema/` | The 50-field schema used to validate the model output |
+| `data/raw/` | Pipeline output: both search exports, the screening output (`screen_results.zip`), the extraction (`extraction_2294.xlsx` and the per-paper JSON in `extraction_json.zip`), duplicate pairs, and the lists of excluded, unparseable and unobtainable papers |
+| `data/rescreen_32k/` | The December 2026 re-screen of the 25 papers the server cut to 32,770 tokens, with ten controls |
+| `data/hand_checks/` | The hand checks of the model's answers, one file per check (raters by initials) |
+| `data/` | Search strings, method aliases, search route of each paper, the 2026 pipeline shares by CADRO category, and the randomized trials behind Table 3 |
+| `analysis/` | Analysis scripts (below) |
+| `notebooks/analysis.ipynb` | The whole analysis in one place, with tables, figures and a check against the paper and S4 |
+| `results/` | Tables and figures written by the scripts |
+
+## Reproduce the paper
+
+Python 3.10 or later.
+
+```
+pip install -r requirements.txt
+cd analysis
+python dedup.py        # 2,294 records -> 2,249 papers (data/corpus_2249.xlsx)
+python counts.py       # levels, stages, years, methods -> results/numbers.csv, stages.csv, years.csv
+python categories.py   # targets, drugs, datasets, modalities, limitations, trial tasks
+python figures.py      # Figures 2 and 3 -> results/figures/
+python flow.py         # search, screen and extraction counts (Figure 1, S4)
+python rescreen.py     # re-screen of the 25 cut papers
+python venues.py       # journals of the 126 unobtainable papers
+python quality.py      # completeness of the extraction records
+python robustness.py   # main finding by search route and without biomarker-only papers
+python handchecks.py   # agreement between the model and the hand checks
+```
+
+Or open `notebooks/analysis.ipynb` and run all cells. The last two cells check the
+computed numbers against the values quoted in the paper and in S4.
+
+| Paper | Made by | Output |
+|---|---|---|
+| Figure 1 (flow) | `flow.py` | `results/flow.csv` |
+| Table 1 | `counts.py` | `results/stages.csv` |
+| Table 2 | `categories.py` | `results/targets_top.csv` |
+| Table 3 | `categories.py` + `data/repurposing_trials.csv` | `results/repurposing_convergence.csv` |
+| Figure 2 | `figures.py` | `results/figures/figure2_papers_and_datasets.pdf` |
+| Figure 3 | `figures.py` | `results/figures/figure3_targets_vs_pipeline.pdf` |
+| Numbers in the text | `counts.py`, `categories.py` | `results/numbers.csv` |
+
+| Supplementary File S4 | Made by | Output |
+|---|---|---|
+| S4.1, S4.2 searches and corpus flow | `flow.py` | `results/flow.csv` |
+| S4.2.1 unobtainable papers | `venues.py` | `results/venues_unobtainable.csv` |
+| S4.3 screen, truncated texts and re-screen | `flow.py`, `rescreen.py` | `results/flow.csv`, `results/rescreen_32k.csv` |
+| S4.4 agreement of screen and extraction (Table S4.1) | `flow.py` | `results/screen_agreement.csv` |
+| S4.5 de-duplication | `dedup.py` | `data/dedup_decisions.csv` |
+| S4.6 extraction calls and completeness | `flow.py`, `quality.py` | `results/flow.csv`, printed |
+| S4.9, S4.10 hand checks and keyword rules | `handchecks.py` | printed |
+| S4.11 robustness | `robustness.py` | `results/robustness.csv` |
+
+## Notes
+
+- A paper counts as original research if the model gave it a level from 1 to 5; reviews
+  and commentaries have no level.
+- Datasets, modalities, CADRO categories, stated limitations and trial tasks are grouped by
+  the keyword rules in `analysis/rules.py`. A blind hand check found them precise but
+  incomplete for limitations and trial tasks, so those counts are minimums.
+- Full texts are not included because of copyright. PMIDs are given for every paper.
+- Code is formatted with black (line length 100).
+
+## License
+
+Code: MIT (see `LICENSE`). Data and prompts: CC BY 4.0.
+
+## Citation
+
+Please cite the paper (details will be added on publication).

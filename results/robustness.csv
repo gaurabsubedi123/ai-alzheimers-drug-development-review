@@ -1,0 +1,6 @@
+route,papers,original_research,comp_only_pct,living_system_pct,classical_pct,deep_pct
+"Search 1, drug-development terms required",121,77,61,31,71,51
+"Search 2, PubMed Central full text",1457,1116,48,31,75,45
+"Search 2, obtained by hand",671,479,61,20,71,45
+All,2249,1672,52,28,74,45
+Without biomarker-only papers,697,697,48,34,71,47

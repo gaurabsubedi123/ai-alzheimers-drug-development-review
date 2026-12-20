@@ -1,0 +1,13 @@
+stage,papers,level_1,level_2,level_3,level_4,level_5,living_system_pct
+Target Identification,258,119,31,52,54,2,42
+Target Validation,19,4,1,7,7,0,74
+Hit/Lead Discovery / Virtual Screening,165,83,6,49,26,1,46
+Lead Optimization,23,8,1,8,6,0,61
+De Novo Drug Design,8,6,0,1,1,0,25
+Drug Repurposing / Repositioning,132,61,21,22,19,9,38
+Combination Therapy Design,8,3,1,2,1,1,50
+ADMET / Toxicity / BBB Prediction,85,48,2,23,12,0,41
+Biomarker Discovery,1374,716,299,85,88,186,26
+Clinical Trial Design / Optimization,222,113,69,2,5,33,18
+Full Pipeline / Multiple Stages,9,5,0,2,2,0,44
+All original research,1672,877,332,144,124,195,28

@@ -1,0 +1,17 @@
+category,papers,pct,Biomarker Discovery,Clinical Trial Design / Optimization,Target Identification,Drug Repurposing / Repositioning
+ADNI,497,30,34,59,7,2
+UK Biobank,59,4,4,4,5,1
+GEO,259,15,17,4,41,41
+ROSMAP,59,4,4,1,12,7
+NACC,44,3,3,9,0,1
+AIBL,39,2,3,6,0,0
+OASIS,83,5,6,8,0,0
+A4/LEARN,17,1,1,4,0,0
+AMP-AD,57,3,3,2,10,6
+DrugBank,56,3,1,0,7,33
+ChEMBL,66,4,0,0,3,10
+PubChem,81,5,2,0,14,17
+STRING,131,8,7,2,23,29
+KEGG,97,6,6,2,13,16
+Health records/claims,29,2,2,7,0,7
+Completed-trial data,23,1,1,5,1,7

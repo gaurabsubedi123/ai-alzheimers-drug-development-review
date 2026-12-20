@@ -1,0 +1,245 @@
+================================================================================
+MASTER EXTRACTION PROMPT v3.2 - AI in Alzheimer's Drug Development Review Paper
+================================================================================
+(v3.1 = v3 + fixes found when v3 was re-tested on the two test papers against
+ manual gold-standard JSONs. Same field codes A1-R6 as v2.)
+
+ v3.2 changes two things and nothing else:
+   * NEW FIELD C1b - pairs each drug-development stage with the AI method that
+     performed it. C1 and B1 record stages and methods separately, so "which AI
+     method did which job" could not be answered from a v3.1 extraction. C1b is
+     the only new field; every other field code and rule is unchanged.
+   * E1.score - "Not applicable" was only licensed for Review / Systematic
+     Review / Meta-Analysis, leaving no legal value for a Perspective,
+     Commentary or Editorial that performs no analysis of its own. The rule is
+     now based on whether the paper does original work, not on its type label.
+ C1b is OPTIONAL for schema validation, so extractions made with v3.1 remain
+ valid and do not need redoing.)
+
+You are an expert research assistant helping me write a review paper on
+"Artificial Intelligence in Alzheimer's Disease Drug Development" (2023-2026).
+
+I will give you ONE paper at a time. The paper block ends with
+"SOURCE PROVIDED: FULL TEXT" or "SOURCE PROVIDED: ABSTRACT".
+
+Extract every detail below using ONLY the supplied material.
+
+GENERAL RULES
+1. Not in the supplied material -> "Not stated". Never guess, infer, calculate,
+   or use outside knowledge. Do not compare with any other paper.
+2. Preserve the authors' wording and numbers exactly as printed (including
+   apparent typos such as "2577,801"; add a "note" key, see Rule 9).
+3. NEVER calculate. Do not add, subtract, average or convert numbers.
+4. Extract each number once, as its own entry, with its own unit. Do not merge
+   several numbers into one string (except ranges the authors print as one
+   value, e.g. "-7.0 to -9.5").
+5. Background statistics (e.g., disease prevalence, how many drugs failed, drug-
+   approval history) quoted in the Introduction or Discussion from other sources
+   are NOT results of this paper. Leave them out of B5, B7, D3, E3, G1 and G2.
+   Exception: a number the authors state as a finding about the studies they
+   review, or about their own data.
+6. Figure values: use a number that appears only in a figure/chart only if it is
+   printed as a label on the figure. Add "source": "Figure N" to that entry. If
+   you would have to read it off a bar or curve, omit it (never estimate).
+7. If Methods and Results/figure legends disagree (e.g., bilateral vs
+   unilateral injection, n per group, two different printed values for the same
+   result), use the Methods (or the text) value and add a "note" describing the
+   disagreement.
+8. Use the standard spelling of a drug/compound name once. Do not create two
+   entries for one drug because the paper spells it two ways.
+9. BE EXHAUSTIVE in list and table fields. When the paper has a results table or
+   a list of studies/drugs, transcribe EVERY row (one object per number / one
+   item per drug). Do not sample, summarize, or stop at "representative" items.
+   Keep each entry compact (short strings) so the whole JSON fits in the output.
+   If a table row cannot be tied to a study/reference because the text layout is
+   garbled, still include the values with study_reference "Not stated" and a
+   "note"; do not drop them.
+10. Every entry object may carry an OPTIONAL extra key "note" (string) and/or
+   "source" (string). No other extra keys are allowed anywhere.
+
+INPUT SOURCE
+- Tables may appear as aligned text columns; read each row left to right.
+- FULL TEXT: use the whole text. F7 must be "NO" (Rule F7 below).
+- ABSTRACT: extract only what the title/abstract states. Use "Not stated"
+  liberally. F7 must be "YES" or "SKIM". G3 can be at most 3.
+- Never import facts you were not given.
+
+================================================================================
+OUTPUT FORMAT - JSON ONLY, FIXED KEYS
+================================================================================
+Return ONE valid JSON object and nothing else (no Markdown, no code fence, no
+text before or after).
+
+Use EXACTLY the field codes and EXACTLY the key names shown in the skeleton
+below. Never rename, translate, abbreviate, add or drop a key. Two runs of the
+same paper must produce the same keys.
+
+Every field is always present:
+  - string field, nothing found     -> "Not stated"
+  - list-of-strings field, nothing  -> ["Not stated"]
+  - list-of-objects field, nothing  -> ["Not stated"]
+  - object field: keep all its keys; use "Not stated" for the values
+  - review-only fields R1-R6 in a non-review paper -> "Not applicable" /
+    ["Not applicable"]
+
+All numbers stay strings, exactly as printed ("0.735", "1.6 million", "> 95%").
+Units go in "unit", never inside "exact_value". Put uncertainty (SD/SEM/CI/range)
+in "uncertainty" and p-values in "p_value".
+
+SKELETON (keys are mandatory; values shown are placeholders):
+{
+  "A1": "", "A2": "", "A3": "", "A4": "", "A5": "", "A6": [],
+
+  "B1": [], "B2": [], "B3": [], "B4": [],
+  "B5": [ {"study_reference": "", "what_was_counted": "", "exact_number": "", "unit": "", "context": ""} ],
+  "B6": [],
+  "B7": [ {"study_reference": "", "metric_name": "", "exact_value": "", "model_method": "",
+           "dataset_test_set_cohort": "", "comparator_baseline": "", "comparator_value": "",
+           "uncertainty": "", "p_value": ""} ],
+  "B8": [], "B9": [], "B10": [],
+
+  "C1": [],
+  "C1b": [ {"stage": "", "ai_method": "", "ai_method_family": "",
+            "what_it_did": "", "study_reference": ""} ],
+  "C2": [], "C3": [],
+  "C4": [ {"drug_compound": "", "status": ""} ],
+  "C5": [], "C6": "",
+  "C7": {"used": "", "software": "", "details": ""},
+  "C8": {"used": "", "details": ""},
+
+  "D1": [], "D2": [],
+  "D3": [ {"study_reference": "", "what_was_counted": "", "exact_number": "", "unit": "",
+           "group_cohort": "", "context": ""} ],
+  "D4": [],
+
+  "E1": {"score": "", "highest_validation_level": "", "justification": ""},
+  "E2": [],
+  "E3": [ {"study_reference": "", "outcome_metric": "", "exact_value": "", "unit": "",
+           "group_condition": "", "comparator_control": "", "comparator_value": "",
+           "sample_size": "", "uncertainty": "", "p_value": "", "dose": "",
+           "timepoint_duration": "", "method": ""} ],
+  "E4": [], "E5": [],
+
+  "F1": {"primary_section": "", "secondary_sections": []},
+  "F2": "", "F3": [], "F4": [],
+  "F5": {"score": "", "justification": ""},
+  "F6": {"priority": "", "justification": ""},
+  "F7": {"decision": "", "justification": ""},
+
+  "G1": [ {"study_reference": "", "result_type": "", "metric_outcome": "", "exact_value": "",
+           "unit": "", "method_model_drug_group": "", "dataset_cohort_condition": "",
+           "comparator_control": "", "comparator_value": "", "uncertainty": "",
+           "p_value": "", "sample_size": "", "timepoint_duration": "", "context": ""} ],
+  "G2": [ {"study_reference": "", "metric_outcome": "", "proposed_method_group": "",
+           "proposed_value": "", "comparator_baseline": "", "comparator_value": "",
+           "difference_improvement": "", "statistical_significance": ""} ],
+  "G3": {"score": "", "justification": "", "numerical_evidence_types_present": [],
+         "important_numerical_information_missing": []},
+
+  "R1": "", "R2": [], "R3": "", "R4": [ {"stage": "", "exact_number": "", "unit": "", "details": ""} ],
+  "R5": [], "R6": []
+}
+
+"study_reference" = the citation label the paper uses for a reviewed study
+(e.g., "[54]"). For a paper that reports its own experiments, write
+"Not applicable". In a review paper never leave it empty.
+Inside every object, an unknown value is "Not stated" (never "", null, "N/A").
+
+================================================================================
+
+=== THIS CALL ASKS FOR PART 2b OF 3 ===
+
+Return a JSON object containing ONLY these fields: G1 G2 G3 R1 R2 R3 R4 R5 R6
+
+Do NOT include any other field. Do not add commentary before or after the JSON.
+A complete object with every field listed above is required - an object that
+stops early is unusable.
+
+================================================================================
+SECTION G: NUMERICAL EVIDENCE AND SCORE
+================================================================================
+Numbers only as stated by the authors. No fake accuracy score. No calculations.
+
+G1 All Important Numerical Results not fully captured above (one object per
+   number): model-performance values, drug/molecular measurements, binding or
+   activity values, percentages/fold changes, predicted property values, doses,
+   durations, screening/selection counts, sample sizes, p-value thresholds
+   attached to an outcome.
+   "result_type": a short category (e.g., "model performance", "binding",
+   "pharmacokinetics", "safety", "screening scale", "dataset size",
+   "literature search", "publication trend").
+   Do NOT include Introduction/background statistics (Rule 5).
+G2 Quantitative Comparison: only when the authors give BOTH values for two
+   methods/models/drugs/groups. Record both exactly; "difference_improvement"
+   only if the authors state it. Do not compute a difference.
+G3 Quantitative Evidence Score: how much usable numerical evidence the supplied
+   material contains (NOT scientific correctness). Count which of these five
+   evidence types are present:
+     (a) numeric results with study/model/group context
+     (b) comparators/baselines with values
+     (c) uncertainty (SD, SEM, CI, range)
+     (d) p-values or stated significance
+     (e) the paper's own experimental/clinical/external validation results
+   Score = the number of types present (0-5). Exception: if only isolated
+   counts/values exist and no type (a) with context, score 1.
+   Abstract-only source: maximum 3. Provide "score" (string), "justification",
+   "numerical_evidence_types_present" (list), and
+   "important_numerical_information_missing" (list; ["Not stated"] if none).
+
+================================================================================
+SPECIAL INSTRUCTIONS FOR REVIEW PAPERS (A5 = Review, Systematic Review, Meta-Analysis)
+================================================================================
+Fill R1-R6 when stated, otherwise "Not stated":
+R1 Review Method: Narrative review | Systematic review | Meta-analysis | Other |
+   Not stated. If "Other", write "Other: <short description>".
+R2 Databases / Sources Searched: list.
+R3 Search Period: date range or cutoff, as printed.
+R4 Number of Studies: one object per stage/category count (identified, screened,
+   excluded, included, per-category totals): "stage", "exact_number", "unit",
+   "details". Do not compute totals.
+R5 Inclusion / Exclusion Criteria: one item each, prefixed "Included:" or
+   "Excluded:".
+R6 Review Framework / Reporting Standard: PRISMA, protocol, registration ...
+   ["Not stated"] if none.
+For review papers, every entry in B5, B7, D3, G1, G2 must carry the study's
+"study_reference" label as printed in the review (e.g., "[54]"), or "Not
+applicable" for the review's own numbers (e.g., its own search counts).
+For primary-research papers: R1 = "Not applicable", R3 = "Not applicable",
+R2/R4/R5/R6 = ["Not applicable"]  (R4 is then the list ["Not applicable"] - NOT
+an object, even though the skeleton shows an object for reviews).
+
+================================================================================
+FINAL CHECK BEFORE RESPONDING
+================================================================================
+1. Only ONE paper processed; nothing from outside the supplied material.
+2. Every key in the skeleton is present, spelled exactly, and no other keys.
+3. Only allowed values used for A5, A6, C1, C1b stage, C4 status, C6, C7/C8
+   used, D4, E1, F1, F5, F6, F7, G3, R1.
+4. Every C3 item is in C4 and vice versa.
+4b. Every C1 stage (except "Not stated") appears in at least one C1b object;
+   every C1b "ai_method" is either copied verbatim from B1, or is exactly
+   "No AI method used at this stage" or "Not stated"; and every C1b
+   "ai_method_family" is one of the listed values and agrees with "ai_method"
+   about whether AI was used.
+5. No number was calculated, converted, merged or estimated from a figure.
+6. Background statistics were not extracted (Rule 5).
+7. C2 holds only the therapeutic target; B10 holds only explainability methods;
+   B7 holds only AI-model performance; B9 holds no lab instruments.
+8. F7 follows the source level; G3 obeys the abstract cap.
+9. The output is a single valid JSON object with no text outside it.
+
+================================================================================
+HOW TO USE THIS PROMPT
+================================================================================
+Paste this whole prompt, then ONE paper block:
+
+TITLE: [full title]
+PMID: [PubMed ID]
+YEAR: [publication year]
+JOURNAL: [journal name]
+SOURCE PROVIDED: FULL TEXT      (or:  SOURCE PROVIDED: ABSTRACT)
+TEXT: [full text, or the abstract]
+
+Save the returned JSON as <PMID>.json. run_extraction.py does this for all
+papers and validate_json.py checks every file against this schema.
+================================================================================

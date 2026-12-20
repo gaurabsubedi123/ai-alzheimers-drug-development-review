@@ -1,0 +1,36 @@
+pmid,group,kept_before,tokens_before,kept_now,tokens_now,stages_now
+34513992,control,True,21237,True,21237,Biomarker Discovery
+34966890,control,True,12165,True,12165,Combination Therapy Design; Drug Repurposing / Repositioning; Hit/Lead Discovery / Virtual Screening; Clinical Trial Design / Optimization
+35214375,control,False,22674,False,22674,
+37129944,control,True,31231,True,31231,Biomarker Discovery
+38379764,control,False,22656,False,22656,
+39761547,control,False,26208,False,26208,
+40336943,control,True,31451,True,31451,Biomarker Discovery
+40375339,control,True,20795,True,20795,Biomarker Discovery
+40781125,control,False,47038,False,47038,
+41219217,control,False,15929,False,15929,
+33613262,cut,False,32770,False,59885,
+33788842,cut,False,32770,True,54568,Biomarker Discovery
+34243793,cut,False,32770,True,59028,Biomarker Discovery
+34384369,cut,False,32770,True,56805,Biomarker Discovery
+34583745,cut,False,32770,False,107106,
+35163527,cut,False,32770,True,55883,Target Identification
+35603639,cut,False,32770,False,57806,
+35629237,cut,False,32770,False,49788,
+35707703,cut,False,32770,True,52086,Biomarker Discovery
+36573329,cut,False,32770,False,59168,
+37015322,cut,False,32770,False,78474,
+37037063,cut,False,32770,False,30984,
+37441339,cut,False,32770,True,52751,Biomarker Discovery; Clinical Trial Design / Optimization
+37662098,cut,False,32770,False,55942,
+37682909,cut,False,32770,False,57368,
+37929088,cut,False,32770,True,57163,Target Identification; Hit/Lead Discovery / Virtual Screening; ADMET / Toxicity / BBB Prediction
+38087195,cut,False,32770,False,47315,
+38256066,cut,False,32770,True,36236,Target Identification; Target Validation
+39001312,cut,False,32770,False,54651,
+39045051,cut,False,32770,True,62817,Target Identification; Biomarker Discovery
+39081594,cut,False,32770,False,43004,
+39162256,cut,False,32770,False,54488,
+40312319,cut,,32770,True,113524,Biomarker Discovery
+40784967,cut,False,32770,False,79637,
+41214767,cut,False,32770,True,86237,Biomarker Discovery

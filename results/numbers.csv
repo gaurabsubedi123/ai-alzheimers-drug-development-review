@@ -1,0 +1,61 @@
+number,value
+papers,2249
+papers 2021,220
+papers 2022,293
+papers 2023,355
+papers 2024,501
+papers 2025,771
+papers outside 2021-2025 (print year),109
+original research,1672
+reviews and commentaries,577
+level 1,877
+level 2,332
+level 3,144
+level 4,124
+level 5,195
+living system (levels 3-5),463
+living system %,28
+biomarker discovery %,82
+any therapeutic stage,481
+papers with a non-biomarker stage,697
+  of which living system %,33.7
+molecule-stage papers,167
+  molecule-stage level 3,49
+  molecule-stage level 4,26
+  molecule-stage level 5,1
+random forest papers,536
+random forest %,32
+support vector machine papers,420
+support vector machine %,25
+logistic regression papers,321
+logistic regression %,19
+transformer/LLM papers,75
+transformer/LLM %,4
+transformer/LLM % 2021,0
+  with generative/foundation % 2021,2
+graph neural network % 2021,1
+transformer/LLM % 2025,7
+  with generative/foundation % 2025,9
+graph neural network % 2025,7
+classical statistical ML % per year (min-max),49-56
+biomarker papers using Classical statistical ML,684
+biomarker papers using Tree ensemble / ensemble,526
+biomarker papers using Transformer / LLM,51
+biomarker papers using Graph neural network,47
+GNN + transformer share of method use %,4.1
+search1: computational only %,61
+search2_pmc: computational only %,48
+search2_by_hand: computational only %,61
+target papers tested in a living system,114.0
+  of which in an animal,58.0
+therapeutic papers with a CADRO category,362.0
+compound mentions,20788.0
+approved or in trials : novel,2.9
+papers naming a novel compound (therapeutic),110.0
+  novel compound tested in cells,35.0
+  novel compound tested in an animal,23.0
+  novel compound tested in people,0.0
+ADNI % of papers 2021,42.0
+ADNI % of papers 2025,27.0
+biomarker papers with human evidence,186.0
+  of which used ADNI,35.0

@@ -1,0 +1,104 @@
+SUPPLEMENTARY FILE S2  |  PubMed search strings
+Artificial intelligence across the Alzheimer's disease drug development pipeline
+
+Both queries are reproduced exactly as executed. Terms marked INACTIVE were
+present in the source but commented out at run time. They are listed because
+their absence materially shaped what each search returned.
+
+============================================================================
+SEARCH 1   run 17 June 2026   172 records returned
+============================================================================
+Three blocks, all required:  AI AND Alzheimer's disease AND drug development.
+
+AI BLOCK
+    "Artificial Intelligence"[MeSH]
+    [INACTIVE]  "Machine Learning"[MeSH]
+    [INACTIVE]  "Deep Learning"[MeSH]
+    [INACTIVE]  "Natural Language Processing"[MeSH]
+    [INACTIVE]  "machine learning"[tiab]
+    [INACTIVE]  "deep learning"[tiab]
+    "artificial intelligence"[tiab]
+    [INACTIVE]  "natural language processing"[tiab]
+    "large language model"[tiab]
+    "large language models"[tiab]
+    "LLM"[tiab]
+    "LLMs"[tiab]
+
+ALZHEIMER'S BLOCK
+    "Alzheimer Disease"[MeSH]
+    "Alzheimer"[tiab]
+    "Alzheimers"[tiab]
+    "Alzheimer's"[tiab]
+
+DRUG-DEVELOPMENT BLOCK
+    "Drug Development"[MeSH]
+    "Drug Discovery"[MeSH]
+    "Drug Repositioning"[MeSH]
+    "drug development"[tiab]
+    "drug discovery"[tiab]
+    "drug repurposing"[tiab]
+    "drug repositioning"[tiab]
+    "drug design"[tiab]
+    "drug candidate"[tiab]
+
+NOTE.  Six of the twelve AI terms were inactive in this run. Re-running the
+same query with all twelve active returns 235 records rather than 172, a 27
+per cent shortfall. Search 2 was designed to correct this.
+
+A date restriction of 2023 onward was applied after retrieval, reducing the
+172 records to the 131 papers carried forward.
+
+============================================================================
+SEARCH 2   run 13 October 2026   4,572 records returned
+============================================================================
+Two blocks required; the drug-development block deliberately left empty.
+
+AI BLOCK   (all twelve terms active)
+    ("Artificial Intelligence"[MeSH] OR "Machine Learning"[MeSH] OR
+    "Deep Learning"[MeSH] OR "Natural Language Processing"[MeSH] OR
+    "machine learning"[tiab] OR "deep learning"[tiab] OR
+    "artificial intelligence"[tiab] OR "natural language processing"[tiab] OR
+    "large language model"[tiab] OR "large language models"[tiab] OR
+    "LLM"[tiab] OR "LLMs"[tiab])
+
+ALZHEIMER'S BLOCK
+    ("Alzheimer Disease"[MeSH] OR "Alzheimer"[tiab] OR "Alzheimers"[tiab] OR
+    "Alzheimer's"[tiab])
+
+DRUG-DEVELOPMENT BLOCK   EMPTY BY DESIGN
+    No terms active. The block resolves to an empty group, so eligibility to
+    drug development was decided after retrieval, from full text.
+
+    The following 20 term lines were present in the source and commented out.
+    They are listed so the breadth deliberately forgone is on the record:
+
+      [INACTIVE]  "Drug Development"[MeSH] OR "Drug Discovery"[MeSH] OR "Drug Repositioning"[MeSH]
+      [INACTIVE]  "drug development"[tiab] OR "drug discovery"[tiab] OR "drug repurposing"[tiab]
+      [INACTIVE]  "drug repositioning"[tiab] OR "drug design"[tiab] OR "drug candidate"[tiab]
+      [INACTIVE]  OR "Molecular Docking Simulation"[MeSH] OR "molecular docking"[tiab]
+      [INACTIVE]  OR "QSAR"[tiab] OR "ADMET"[tiab] OR "pharmacophore"[tiab]
+      [INACTIVE]  OR "virtual screening"[tiab] OR "high-throughput screening"[tiab]
+      [INACTIVE]  OR "de novo design"[tiab] OR "lead compound"[tiab] OR "lead optimization"[tiab]
+      [INACTIVE]  OR "Structure-Activity Relationship"[MeSH]
+      [INACTIVE]  OR "therapeutic target"[tiab] OR "drug target"[tiab] OR "target identification"[tiab]
+      [INACTIVE]  OR "inhibitor"[tiab] OR "inhibitors"[tiab] OR "small molecule"[tiab]
+      [INACTIVE]  OR "Small Molecule Libraries"[MeSH] OR "Ligands"[MeSH]
+      [INACTIVE]  OR "compound"[tiab] OR "compounds"[tiab]
+      [INACTIVE]  OR "Biomarkers"[MeSH] OR "biomarker"[tiab] OR "biomarkers"[tiab]
+      [INACTIVE]  OR "Drug Therapy"[MeSH] OR "therapeutic"[tiab] OR "therapeutics"[tiab]
+      [INACTIVE]  OR "therapy"[tiab] OR "treatment"[tiab] OR "Therapeutic Uses"[MeSH]
+      [INACTIVE]  OR "Clinical Trials as Topic"[MeSH] OR "clinical trial"[tiab]
+      [INACTIVE]  OR "Pharmacology"[MeSH] OR "Pharmaceutical Preparations"[MeSH]
+      [INACTIVE]  OR "pharmacological"[tiab] OR "pharmacokinetic"[tiab] OR "efficacy"[tiab]
+      [INACTIVE]  OR "drug"[tiab] OR "drugs"[tiab] OR "agent"[tiab] OR "agents"[tiab]
+      [INACTIVE]  OR "intervention"[tiab] OR "target"[tiab]
+
+DATE RESTRICTION
+    ("2021/01/01"[dp] : "2025/12/31"[dp])
+
+NOTE.  The same query returned 4,628 records on 17 October 2026 (and 4,627
+when re-run on 19 December 2026). PubMed continues to index retrospectively, so
+the search date is reported with the count.
+
+Source scripts
+    The search scripts are provided in the code repository (pipeline/).

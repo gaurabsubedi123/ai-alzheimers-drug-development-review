@@ -1,0 +1,42 @@
+field,number,category
+Datasets,1,ADNI
+Datasets,2,UK Biobank
+Datasets,3,GEO
+Datasets,4,ROSMAP
+Datasets,5,NACC
+Datasets,6,AIBL
+Datasets,7,OASIS
+Datasets,8,A4/LEARN
+Datasets,9,AMP-AD/ Mayo/ MSBB
+Datasets,10,DrugBank
+Datasets,11,ChEMBL
+Datasets,12,PubChem
+Datasets,13,STRING
+Datasets,14,KEGG
+Datasets,15,EHR / claims
+Datasets,16,Clinical trial data
+Modalities,1,MRI
+Modalities,2,PET
+Modalities,3,Blood/plasma
+Modalities,4,CSF
+Modalities,5,Genetic/omics
+Modalities,6,EEG/MEG
+Modalities,7,Speech/language
+Modalities,8,Retina/eye
+Modalities,9,Digital/wearable
+Modalities,10,Clinical/cognitive scores
+Limitations,1,Small sample size
+Limitations,2,No external / independent validation
+Limitations,3,No experimental (wet-lab / in vivo) confirmation
+Limitations,4,Cross-sectional / retrospective / causality
+Limitations,5,Cohort diversity / representativeness
+Limitations,6,Data quality / missing data / heterogeneity
+Limitations,7,Single site / single dataset
+Limitations,8,Interpretability
+Limitations,9,Short follow-up / longitudinal data lacking
+Trial tasks,1,Predict progression / conversion (MCI to AD)
+Trial tasks,2,Enrichment / patient selection / screening
+Trial tasks,3,Trial emulation / real-world drug effect
+Trial tasks,4,Sample size / trial efficiency
+Trial tasks,5,Outcome / endpoint measurement
+Trial tasks,6,Safety / ARIA monitoring

@@ -1,0 +1,39 @@
+pmid,targets,rule_category,verdict,should_be
+39863420,Protein kinase C (PKC); PKCα; PKCδ,(none),Y,
+38014034,Alzheimer’s Disease; Cancer,(none),Y,
+39850238,Acetylcholinesterase (AChE); Monoamine oxidase-A (MAO-A); 5-hydroxytryptamine 6 (5-HT6),Neurotransmitter receptors/enzymes,Y,
+35996379,CARTPT; EPHA5; SERPINA3,Neurotransmitter receptors/enzymes,N,"CARTPT → neuropeptide precursor
+EPHA5 → receptor tyrosine kinase (guidance/synaptic plasticity)
+SERPINA3 → protease inhibitor"
+41469552,CLOCK; ARNTL; CRY1; CRY2; DBP; RORA; PER1; RORB; HLF; Bmal1,Circadian rhythm,Y,
+35644025,Acetylcholinesterase (AChE),Neurotransmitter receptors/enzymes,Y,
+37396659,hsa2099 (Estrogen receptor); hsa1813 (dopamine receptor D2); hsa2562 (gamma-aminobutyric acid type A receptor subunit beta3); hsa10935 (Mitochondrial peroxiredoxin3); hsa5743 (prostaglandin-endoperoxide synthase 2),Growth factors/hormones; Metabolism/bioenergetics; Neurotransmitter receptors/enzymes,Y,
+40964862,Tau,Tau,Y,
+39953505,Oas1g; STAT1,(none),Y,
+37470054,Mitochondrial autophagy-related genes (MRGs); FUNDC1; MAP1LC3A; CSNK2A1; VDAC1; CSNK2B; ATG5,Metabolism/bioenergetics; Proteostasis/proteinopathy,Y,
+39878060,CTSH; DOC2A; ICA1L; LACTB; SNX32; ACE; RTFDC1; CARHSP1; STX6; STX4; PLEKHA1; 3HDM,Vascular,N,"1. Vascular regulation: ACE
+2. Proteostasis/protein degradation: CTSH
+3. Vesicle trafficking/exocytosis: DOC2A, ICA1L, SNX32, STX6, STX4
+4. Metabolism/bioenergetics: LACTB
+5. Immune response/RNA regulation: CARHSP1
+6. Cellular signaling/regulation: PLEKHA1, RTFDC1
+7. Unclassified: 3HDM"
+34680174,Amyloid beta (Aβ),Amyloid-beta,Y,
+41196066,Alzheimer's disease,(none),Y,
+40074652,LIMK2; MAPK8; NDUFV2,Metabolism/bioenergetics,Y,
+41406173,human acetylcholinesterase (hAChE),Neurotransmitter receptors/enzymes,Y,
+40595248,TNFRSF12A; CDCP1; PDLIM4; SFN,Inflammation/immune,Y,
+41193694,Aβ42,Amyloid-beta,Y,
+39858483,Amylin receptor; Calcitonin receptor; CGRP receptor,(none),Y,
+35923315,BCAT2; GOLM1,Metabolism/bioenergetics,Partially,Golm is protein trafficking
+39819531,Oligodendrocyte-related genes,(none),Y,
+41168076,TRIM47; LNX1,(none),Y,
+38528167,Delayed rectifier potassium conductance (g_Kdr); Transient sodium conductance (g_NaT); Hyperpolarization-activated potassium conductance (g_KA); High-voltage activated calcium conductance (g_CaHVA); M-type potassium conductance (g_KM),(none),Y,Neuronal ion
+39481020,Choline acetyltransferase (ChAT),Neurotransmitter receptors/enzymes,Y,
+37965040,Ferroptosis-related hub genes; APP; KLF2; YAP1; CIRBP; FBXW7; AKR1C2; AKR1C3; PRDX6; CD44; SREBF1; BEX1; MUC1; RARRES2; MT1G; DUSP1; DDIT4; NGB; ATP6V1G2; RGS4,Amyloid-beta; Cell death,Y,ferroptosis
+39625512,Amyloid-β (Aβ); isoAsp7-Aβ; pGlu3-Aβ; pGlu11-Aβ; Aβ(4-X); pSer8-Aβ; pSer26-Aβ; 3NTyr10-Aβ; isoAsp27-Aβ,Amyloid-beta,Y,
+33915968,Acetylcholinesterase (AChE); Butyrylcholinesterase (BChE); Monoamine oxidase (MAO),Neurotransmitter receptors/enzymes,Y,
+41143248,METTL7A; SERPINB6; VASP; ENTPD2; FIBP; FUCA1; TARBP1; SORCS3; DMXL2; CXCL1,Epigenetic; Inflammation/immune,Y,
+40002775,ACBD5; GABARAPL1; HSPA8,Neurotransmitter receptors/enzymes,N,
+41094020,DYRK1A,Tau,Y,
+38904095,TNF; Chrm3; Casp8; Casp3; Ptgs2; Cnr1; Il1b; Nr3c1; Pparg; Chrna7; Slc6a2,Inflammation/immune; Metabolism/bioenergetics; Neurotransmitter receptors/enzymes,Y,

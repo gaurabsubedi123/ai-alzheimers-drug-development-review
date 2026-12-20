@@ -1,0 +1,6 @@
+# built by analysis/dedup.py
+data/corpus_2249.xlsx
+
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

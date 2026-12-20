@@ -1,0 +1,92 @@
+SUPPLEMENTARY FILE S3  |  Method name normalisation and family assignments
+Artificial intelligence across the Alzheimer's disease drug development pipeline
+
+============================================================================
+PART 1.  METHOD NAME NORMALISATION  (main text Section 2.7; Supplementary File S4, Section S4.8)
+============================================================================
+
+Free-text method names reported in field B1 were normalised before counting:
+
+  1.  case folded
+  2.  parenthetical abbreviations removed      "Support Vector Machines (SVM)"
+  3.  punctuation stripped, whitespace collapsed
+  4.  a single trailing plural folded          "random forests" -> "random forest"
+  5.  the result matched against the fixed alias list below, BY EQUALITY
+  6.  each method counted at most once per paper
+
+Matching is by exact equality. Substring matching was tested and rejected
+because it merges support vector regression (34 papers), support vector
+regressor (9), support vector classifier (9) and SVM recursive feature
+elimination, a feature-selection procedure (57 across its spellings), into a
+single "SVM" count. These are not the same method. Under-counting is the safer
+error in a review of this kind.
+
+ALIAS LIST
+
+    normalised form              counted as
+    ----------------------------------------------------
+    random forest                random forest
+    rf                           random forest
+    support vector machine       support vector machine
+    svm                          support vector machine
+    logistic regression          logistic regression
+    lr                           logistic regression
+
+The three methods reported in the Abstract and in Section 3.7 were counted this
+way: random forest 536 papers (32 per cent of 1,672), support vector machine
+420 (25 per cent), logistic regression 321 (19 per cent).
+
+Regenerate with:  python analysis/counts.py   (code repository)
+
+============================================================================
+PART 2.  METHOD FAMILY ASSIGNMENTS  (field C1b)
+============================================================================
+
+Family-level analyses do not use the alias list above. Each stage-and-method
+pair recorded in field C1b carries a family assigned by the extraction model
+from the controlled list below. The two are not interchangeable: the alias
+list counts named methods per paper, the families count stage-method pairs.
+
+20 distinct families across 8,778 assignments in the 2,249-paper corpus.
+
+    family                             assignments
+    ----------------------------------------------------
+    Classical statistical ML             2426
+    Tree ensemble / ensemble             1461
+    Other neural network                 1357
+    SVM                                   749
+    Convolutional network                 620
+    No AI at this stage                   439
+    Clustering / similarity               330
+    Not stated                            323
+    Transformer / LLM                     190
+    Graph neural network                  188
+    Optimisation / search                 171
+    Recurrent network                     108
+    Knowledge graph / embedding            95
+    Generative model                       75
+    NLP (non-LLM)                          73
+    Attention / other architecture         55
+    Training strategy                      48
+    Pretrained / foundation model          34
+    Reinforcement learning                 29
+    Other / named model                     7
+
+The four broad groups used in the robustness check (Supplementary File S4,
+Section S4.11 and Tables S4.3 and S4.10) roll these up as:
+
+    Classical    Classical statistical ML, Tree ensemble / ensemble, SVM,
+                 Clustering / similarity, Optimisation / search, NLP (non-LLM)
+    Deep         Convolutional network, Recurrent network,
+                 Other neural network, Attention / other architecture,
+                 Training strategy
+    Graph        Graph neural network, Knowledge graph / embedding
+    Language and generative:
+                 Transformer / LLM, Generative model,
+                 Pretrained / foundation model
+
+"No AI at this stage" (439 assignments) and "Not stated" (323) belong to no
+group and are excluded from family percentages. "Reinforcement learning" (29)
+and "Other / named model" (7) are not assigned to a group.
+
+Regenerate with:  python analysis/counts.py   (code repository)

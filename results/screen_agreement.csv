@@ -1,0 +1,5 @@
+route,named_a_stage,extracted,agreement_pct
+Search 1 (drug-development terms required),122,129,
+"Search 2, PubMed Central full text",1491,1513,98.5
+"Search 2, obtained by hand",681,700,97.3
+"Search 2, both routes",2172,2213,98.1

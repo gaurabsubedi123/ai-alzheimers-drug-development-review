@@ -1,0 +1,34 @@
+step,n
+search 1 records,172
+search 2 records,4572
+records retrieved,4744
+unique records,4575
+retrieved by both,169
+"search 1 only, before 2023",2
+records carried forward,4573
+not obtainable,126
+full texts,4447
+search 1 papers (not screened),131
+screened,4316
+screen kept,2229
+"screen rejected, no stage",2086
+screen output unparsed,1
+screened on a truncated text,128
+"cut by the server at 32,770 tokens",25
+"cut at 32,770 and kept",0
+sent to extraction,2360
+extraction output unparseable,16
+no source document,2
+extracted,2342
+no stage in the extracted record,48
+confirmed,2294
+two-call records,2274
+unsplit-prompt records,8
+supplemented by second pass,104
+gap-filled records,12
+salvaged from a cut-off reply,113
+extracted from a truncated text,128
+final corpus,2249
+screen-truncated papers in final corpus,63
+"of those, also truncated at extraction",58
+"extracted from a truncated text, in final corpus",128

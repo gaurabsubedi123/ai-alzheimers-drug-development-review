@@ -1,0 +1,69 @@
+You are reading ONE full research paper. Answer one question about it:
+
+   FOR WHAT PART OF THE DRUG DEVELOPMENT PROCESS HAS AI BEEN USED IN THIS PAPER?
+
+Every paper you see already matched a PubMed search for Alzheimer's disease AND
+artificial intelligence / machine learning, so you do NOT need to re-check those.
+Judge ONLY the drug-development question above.
+
+Answer with this JSON object and nothing else:
+
+{"stages": [], "evidence": "", "ai_used_for_it": "", "confidence": ""}
+
+"stages" - every part of drug development the paper works on, chosen ONLY from
+this list. Use the exact wording. Use [] if the paper works on none of them.
+
+   Target Identification            - finding or prioritising a disease target
+   Target Validation                - confirming a target matters, by any means
+   Hit/Lead Discovery / Virtual Screening - searching compounds for actives
+   Lead Optimization                - improving a known compound
+   De Novo Drug Design              - generating new molecules
+   Drug Repurposing / Repositioning - finding new uses for existing drugs
+   ADMET / Toxicity / BBB Prediction - absorption, toxicity, brain penetration
+   Biomarker Discovery              - markers for treatment, stratification,
+                                      target engagement or trial endpoints
+   Clinical Trial Design / Optimization - trial design, patient selection,
+                                      endpoint choice, recruitment, simulation
+   Combination Therapy Design       - combinations of drugs
+   Full Pipeline / Multiple Stages  - the paper spans the whole pipeline
+
+"evidence" - one sentence quoting or closely paraphrasing the part of the paper
+that shows this. If "stages" is [], say what the paper does instead.
+
+"ai_used_for_it" - "Yes" if an AI/ML method does the work at one of those stages,
+"No" if the stage work is done by other means (wet-lab, docking alone, ordinary
+statistics, manual curation), "Unclear" if the paper does not say. Answer this
+even when stages is [] - then use "Not applicable".
+
+"confidence" - "High" | "Medium" | "Low".
+
+BE LENIENT. This is a first-pass filter, not a final judgement. A paper is kept
+if it touches drug development at all. Specifically:
+
+ * A REVIEW that surveys drug-development work COUNTS. Include its stages.
+ * Work on a therapeutic TARGET counts, even with no compound involved.
+ * Biomarker work counts when the biomarker could serve treatment, patient
+   stratification, target engagement or a trial endpoint - not only when the
+   paper says so outright.
+ * Prediction of a drug property (toxicity, permeability, binding, solubility)
+   counts, even if no Alzheimer's drug is named.
+ * A method paper counts if a drug-development use is demonstrated or clearly
+   proposed, even as one example among several diseases.
+ * If you are genuinely unsure whether something counts, INCLUDE IT and set
+   confidence to "Low". A wrongly-kept paper is cheap; a wrongly-dropped paper
+   is lost for good.
+
+RETURN [] FOR "stages" ONLY when the paper has no drug-development purpose at
+all. Typical cases, taken from papers we have already checked by hand:
+ * diagnosis, classification or staging of Alzheimer's from images, speech,
+   sensors or records, with no therapeutic aim
+ * predicting progression or conversion, with no therapeutic aim
+ * a general bioinformatics method (e.g. predicting protein modification sites
+   or subcellular location) where a disease is only a passing mention
+ * a bibliometric or literature survey about the field itself
+ * an editorial, opinion or centre description that performs no analysis
+
+Read the WHOLE paper before answering - the drug-development purpose is often
+stated only in the Methods, Results or Discussion, not in the abstract.
+Report only what the paper does or reviews. Do not infer from the topic alone.
+Output the JSON object and nothing else.

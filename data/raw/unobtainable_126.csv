@@ -1,0 +1,127 @@
+pmid,year,journal,title
+32842937,2021,Combinatorial chemistry & high throughput screening,Diagnosis of Alzheimer's Disease Based on Deeply-Fused Nets.
+33493122,2021,IEEE journal of biomedical and health informatics,Auto-Metric Graph Neural Network Based on a Meta-Learning Strategy for the Diagnosis of Alzheimer's Disease.
+33529936,2021,Journal of molecular graphics & modelling,Drug design of new 5-HT
+33735087,2022,IEEE journal of biomedical and health informatics,An Explainable 3D Residual Self-Attention Deep Neural Network for Joint Atrophy Localization and Alzheimer's Disease Diagnosis Using Structural MRI.
+33743309,2021,"Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",Towards development of a novel screening method for identifying Alzheimer's disease risk: Raman spectroscopy of blood serum and machine learning.
+34030115,2021,Computational biology and chemistry,Drug repurposing for hyperlipidemia associated disorders: An integrative network biology and machine learning approach.
+34597938,2021,Medical image analysis,Auto-weighted centralised multi-task learning via integrating functional and structural connectivity for subjective cognitive decline diagnosis.
+34626530,2021,Biomedizinische Technik. Biomedical engineering,Hippocampus segmentation and classification for dementia analysis using pre-trained neural network models.
+34759057,2021,Brain and nerve = Shinkei kenkyu no shinpo,[Retinal Imaging as Potential Biomarkers for Dementia].
+34781093,2021,Human movement science,"Effective detection of abnormal gait patterns in Parkinson's disease patients using kinematics, nonlinear, and stability gait features."
+34891526,2021,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,A Novel Computer Vision Approach to Kinematic Analysis of Handwriting with Implications for Assessing Neurodegenerative Diseases.
+34891847,2021,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Input Agnostic Deep Learning for Alzheimer's Disease Classification Using Multimodal MRI Images.
+34892435,2021,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Use of deep learning genomics to discriminate Alzheimer's disease and healthy controls.
+34895125,2021,Current Alzheimer research,Extended Application of Digital Clock Drawing Test in the Evaluation of Alzheimer's Disease Based on Artificial Intelligence and the Neural Basis.
+35144198,2022,Medical image analysis,Disease prediction with edge-variational graph convolutional networks.
+35288360,2022,Computational biology and chemistry,SIP: A computational prediction of S-Adenosyl methionine (SAM) interacting proteins and their interaction sites through primary structures.
+35331865,2022,Pharmacological research,Dual role of the nasal microbiota in neurological diseases-An unignorable risk factor or a potential therapy carrier.
+35348655,2023,"Cerebral cortex (New York, N.Y. : 1991)",Identification of subjective cognitive decline due to Alzheimer's disease using multimodal MRI combining with machine learning.
+35435134,2022,International journal of neural systems,"Dynamics of the ""Cognitive"" Brain Wave P3b at Rest for Alzheimer Dementia Prediction in Mild Cognitive Impairment."
+35453149,2022,Briefings in bioinformatics,Feature aggregation graph convolutional network based on imaging genetic data for diagnosis and pathogeny identification of Alzheimer's disease.
+35507802,2022,Current pharmaceutical biotechnology,Xenobots: Applications in Drug Discovery.
+35619290,2023,Combinatorial chemistry & high throughput screening,Alz-Disc: A Tool to Discriminate Disease-causing and Neutral Mutations in Alzheimer's Disease.
+35723876,2022,FASEB journal : official publication of the Federation of American Societies for Experimental Biology,Autophagy and Herpesvirus: A collaboration Contributing to Alzheimer's Disease.
+35819902,2022,Current opinion in ophthalmology,Artificial intelligence in ophthalmology: an insight into neurodegenerative disease.
+35917771,2022,Phytomedicine : international journal of phytotherapy and phytopharmacology,Advances in fucoxanthin chemistry and management of neurodegenerative diseases.
+35929622,2022,Current Alzheimer research,Structural Correlates of Overt Sentence Reading in Mild Cognitive Impairment and Mild-to-Moderate Alzheimer's Disease.
+35946945,2022,International journal of neural systems,Detection of Alzheimer's Dementia by Using Signal Decomposition and Machine Learning Methods.
+35984026,2022,"MicroRNA (Shariqah, United Arab Emirates)",The Use of Machine Learning in MicroRNA Diagnostics: Current Perspectives.
+36017838,2023,Current medical imaging,A Methodical and Performance-based Investigation of Alzheimer Disease Detection on Magnetic Resonance and Multimodal Images.
+36057187,2022,Medical image analysis,Reducing variations in multi-center Alzheimer's disease classification with convolutional adversarial autoencoder.
+36085993,2022,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Discrimination of subjective cognitive decline from healthy control based on glucose-oxygen metabolism network coupling features and machine learning.
+36086369,2022,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Explainable AI Points to White Matter Hyperintensities for Alzheimer's Disease Identification: a Preliminary Study.
+36086432,2022,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Fair and Privacy-Preserving Alzheimer's Disease Diagnosis Based on Spontaneous Speech Analysis via Federated Learning.
+36086566,2022,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Spatio-temporal Tensor Multi-Task Learning for Predicting Alzheimer's Disease in a Longitudinal study.
+36107008,2023,"The journals of gerontology. Series B, Psychological sciences and social sciences",Sleep Parameters and Plasma Biomarkers for Cognitive Impairment Evaluation in Patients With Cerebral Small Vessel Disease.
+36177618,2023,Current medical imaging,Three Class Classification of Alzheimer's Disease Using Deep Neural Networks.
+36264725,2024,IEEE transactions on neural networks and learning systems,Hypergraph Structural Information Aggregation Generative Adversarial Networks for Diagnosis and Pathogenetic Factors Identification of Alzheimer's Disease With Imaging Genetic Data.
+36278469,2022,Current Alzheimer research,Machine-Based Learning Shifting to Prediction Model of Deteriorative MCI Due to Alzheimer's Disease - A Two-Year Follow-Up Investigation.
+36305125,2022,Current topics in medicinal chemistry,Recent Applications of Bioinformatics in Target Identification and Drug Discovery for Alzheimer's Disease.
+36309183,2022,International journal of psychophysiology : official journal of the International Organization of Psychophysiology,Early diagnosis of Alzheimer's disease and mild cognitive impairment based on electroencephalography: From the perspective of event related potentials and deep learning.
+36336949,2022,Journal of Alzheimer's disease : JAD,Erratum to: A Machine Learning-Based Holistic Approach to Predict the Clinical Course of Patients within the Alzheimer's Disease Spectrum.
+36625236,2023,Biomarkers in medicine,Gender differences contribute to variability of serum lipid biomarkers for Alzheimer's disease.
+36799660,2023,International journal of neural systems,Using Explainable Artificial Intelligence in the Clock Drawing Test to Reveal the Cognitive Impairment Pattern.
+36990028,2023,Computational biology and chemistry,ECAmyloid: An amyloid predictor based on ensemble learning and comprehensive sequence-derived features.
+37018274,2023,IEEE/ACM transactions on computational biology and bioinformatics,Transfer Learning for Classification of Alzheimer's Disease Based on Genome Wide Data.
+37212112,2023,Journal of Alzheimer's disease : JAD,Deep Reinforcement Learning-Based Retinal Imaging in Alzheimer's Disease: Potential and Perspectives.
+37523918,2023,Medical image analysis,Evaluation of MRI-based machine learning approaches for computer-aided diagnosis of dementia in a clinical data warehouse.
+37622561,2024,Current medical imaging,An Early Detection and Classification of Alzheimer's Disease Framework Based on ResNet-50.
+37815445,2023,Radiology,"MRI-based Deep Learning Assessment of Amyloid, Tau, and Neurodegeneration Biomarker Status across the Alzheimer Disease Spectrum."
+38007795,2023,Studies in health technology and informatics,Applications of Artificial Intelligence to Diagnosis of Neurodegenerative Diseases.
+38101292,2023,Neural networks : the official journal of the International Neural Network Society,A deep learning model for the detection of various dementia and MCI pathologies based on resting-state electroencephalography data: A retrospective multicentre study.
+38116762,2023,Journal of biomolecular structure & dynamics,An effective Alzheimer's disease segmentation and classification using Deep ResUnet and Efficientnet.
+38265551,2024,Molecular neurobiology,Integrated Bulk and Single-Cell RNA-Sequencing Reveals the Effects of Circadian Rhythm Disruption on the Metabolic Reprogramming of CD4+ T Cells in Alzheimer's Disease.
+38308870,2024,Computers in biology and medicine,Systematic comparison of 3D Deep learning and classical machine learning explanations for Alzheimer's Disease detection.
+38468529,2024,Current Alzheimer research,A Review on the Use of Modern Computational Methods in Alzheimer's Disease-Detection and Prediction.
+38529601,2024,Current Alzheimer research,Disruptions of Gut Microbiota are Associated with Cognitive Deficit of Preclinical Alzheimer's Disease: A Cross-Sectional Study.
+38608510,2024,Medical image analysis,Anat-SFSeg: Anatomically-guided superficial fiber segmentation with point-cloud deep learning.
+38776842,2024,Medical image analysis,TauFlowNet: Revealing latent propagation mechanism of tau aggregates using deep neural transport equations.
+38808722,2024,Current Alzheimer research,hdWGCNA and Cellular Communication Identify Active NK Cell Subtypes in Alzheimer's Disease and Screen for Diagnostic Markers through Machine Learning.
+38840390,2024,Current Alzheimer research,Artificial Intelligence in Eye Movements Analysis for Alzheimer's Disease Early Diagnosis.
+38850625,2024,Medical image analysis,Alzheimer's disease diagnosis from multi-modal data via feature inductive learning and dual multilevel graph neural network.
+38942647,2024,"Radiography (London, England : 1995)",Radiomics evaluation for the early detection of Alzheimer's dementia using T1-weighted MRI.
+38952174,2024,Zhongguo ying yong sheng li xue za zhi = Zhongguo yingyong shenglixue zazhi = Chinese journal of applied physiology,Advances in Computational Biology for Diagnosing Neurodegenerative Diseases: A Comprehensive Review.
+39087520,2024,Applied neuropsychology. Adult,Machine and deep learning algorithms for classifying different types of dementia: A literature review.
+39154619,2024,Medical image analysis,TS-AI: A deep learning pipeline for multimodal subject-specific parcellation with task contrasts synthesis.
+39223318,2024,Annals of biomedical engineering,Super-Resolving and Denoising 4D flow MRI of Neurofluids Using Physics-Guided Neural Networks.
+39313029,2024,Revista clinica espanola,Association between autoimmune diseases and Alzheimer's disease: analysis using big data tools.
+39318217,2024,Current Alzheimer research,Cortical Thickness and Complexity in aMCI Patients: Altered Pattern Analysis and Early Diagnosis.
+39370448,2024,Brain imaging and behavior,Structural disruption in subjective cognitive decline and mild cognitive impairment.
+39418829,2024,Medical image analysis,Knowledge-driven multi-graph convolutional network for brain network analysis and potential biomarker discovery.
+39419932,2024,GeroScience,Alzheimer's disease and other memory disorders in the age of AI: reflection and perspectives on the 120th anniversary of the birth of Dr. John von Neumann.
+39422956,2024,Journal of Alzheimer's disease : JAD,Positron Emission Tomography/Computed Tomography Imaging in Therapeutic Clinical Trials in Alzheimer's Disease: An Overview of the Current State of the Art of Research.
+39430805,2024,Medical image computing and computer-assisted intervention : MICCAI ... International Conference on Medical Image Computing and Computer-Assisted Intervention,Self-guided Knowledge-Injected Graph Neural Network for Alzheimer's Diseases.
+39554142,2024,bioRxiv : the preprint server for biology,Sex and Region-Specific Disruption of Autophagy and Mitophagy in Alzheimer's Disease: Linking Cellular Dysfunction to Cognitive Decline.
+39555603,2024,ACS chemical neuroscience,Emerging Frontiers in Conformational Exploration of Disordered Proteins: Integrating Autoencoder and Molecular Simulations.
+39561662,2024,Journal of molecular graphics & modelling,Estimating AChE inhibitors from MCE database by machine learning and atomistic calculations.
+39592896,2024,Current Alzheimer research,Transforming Alzheimer's Digital Caregiving through Large Language Models.
+39606364,2024,medRxiv : the preprint server for health sciences,Integrating spatial transcriptomics and snRNA-seq data enhances differential gene expression analysis results of AD-related phenotypes.
+39620329,2024,Current Alzheimer research,Molecular Signatures and Clinical Significance of Notch Signaling Pathway in Peripheral Blood of Patients with Alzheimer's Disease.
+39641661,2024,Current protocols,Generate and Analyze Three-Dimensional Dendritic Spine Morphology Datasets With SpineTool Software.
+39663315,2024,Journal of imaging informatics in medicine,Prediction of Alzheimer's Disease Using Modified DNN with Optimal Feature Selection Based on Seagull Optimization.
+39721106,2024,Neural networks : the official journal of the International Neural Network Society,Fusion of brain imaging genetic data for alzheimer's disease diagnosis and causal factors identification using multi-stream attention mechanisms and graph convolutional networks.
+39791216,2025,Journal of Alzheimer's disease : JAD,Predicting cognitive decline from neuropsychiatric symptoms and Alzheimer's disease biomarkers: A machine learning approach to a population-based data.
+39798527,2025,Medical image analysis,Domain-specific information preservation for Alzheimer's disease diagnosis with incomplete multi-modality neuroimages.
+39842570,2025,International journal of biological macromolecules,"Sulfonic acid functionalized β-amyloid peptide aggregation inhibitors and antioxidant agents for the treatment of Alzheimer's disease: Combining machine learning, computational, in vitro and in vivo approaches."
+39887547,2025,NMR in biomedicine,SBERO: Skill Al-Biruni Earth Radius Optimization for Alzheimer's Disease Classification Using Magnetic Resonance Image.
+39988114,2025,SLAS technology,Integrating NLP and LLMs to discover biomarkers and mechanisms in Alzheimer's disease.
+39988783,2025,CNS & neurological disorders drug targets,Internet of Medical Things (IoMT) for Alzheimer Patient's Outcome.
+40020422,2025,Medical image analysis,Interpretable modality-specific and interactive graph convolutional network on brain functional and structural connectomes.
+40022853,2025,Medical image analysis,Beyond the eye: A relational model for early dementia detection using retinal OCTA images.
+40039105,2024,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Dual Attention Graph Convolutional Network Fusing Imaging and Genetic Data for Early Alzheimer's Disease Diagnosis.
+40039638,2024,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Artificial Intelligence Based Hierarchical Classification of Frontotemporal Dementia.
+40045691,2025,Disability and rehabilitation. Assistive technology,Dementia-related needs through the lens of social robotics: a scoping review protocol.
+40058654,2025,Brain research bulletin,Unlocking the potential of EEG in Alzheimer's disease research: Current status and pathways to precision detection.
+40105173,2024,Technology and health care : official journal of the European Society for Engineering and Medicine,Unraveling the genetic mysteries of sarcopenia: A bioinformatics approach.
+40197045,2025,Brain connectivity,Task-radMBNet: An Improved Task-Driven Dynamic Graph Sparsity Pattern Radiomics-Based Morphological Brain Network for Alzheimer's Disease Characterization.
+40199794,2025,GeroScience,Exploring the power of MRI and clinical measures in predicting AD neuropathology.
+40207815,2025,Current Alzheimer research,Analysis of the Relationship Between NLRP3 and Alzheimer's Disease in Oligodendrocytes based on Bioinformatics and
+40219912,2025,Journal of medical engineering & technology,Deep ensemble architecture with improved segmentation model for Alzheimer's disease detection.
+40315768,2025,Computational biology and chemistry,Identification and validation of biomarkers in Alzheimer's disease based on machine learning algorithms and single-cell sequencing analysis.
+40444626,2025,CNS & neurological disorders drug targets,Advances in Diagnostic Approaches for Alzheimer's Disease: From Biomarkers to Deep Learning Technology.
+40572030,2025,Alzheimer's & dementia : the journal of the Alzheimer's Association,"Correction to ""Machine learning prediction of tau-PET in Alzheimer's disease using plasma, MRI, and clinical data""."
+40671224,2025,Current Alzheimer research,"Effective Analysis of Alzheimer's Disease and Mechanisms of Methyl-4- Hydroxybenzoate using Network Toxicology, Molecular Docking, and Machine Learning Strategies."
+40676783,2025,Current Alzheimer research,"Mapping the Connection Between Circadian Rhythms, Metabolism, and Neurodegeneration: Exploring Therapeutic Strategies."
+40684331,2025,Neurological research,Screening of biomarkers related to Alzheimer's disease based on construction of a ceRNA regulation network.
+40685620,2025,Journal of Alzheimer's disease : JAD,Optimized sequential classification models for mild cognitive impairment screening based on handwriting and speech data.
+40736371,2025,JAMA,Demographic Data Supporting FDA Authorization of AI Devices for Alzheimer Disease and Related Dementias.
+40785178,2025,Current Alzheimer research,Multimodal Deep Learning Approaches for Early Detection of Alzheimer's Disease: A Comprehensive Systematic Review of Image Processing Techniques.
+40803539,2025,The Journal of steroid biochemistry and molecular biology,Neurosteroids for the treatment of neurodegenerative disorders: We still have a long way to go.
+40816537,2025,Journal of neuroscience methods,CLARITY in Alzheimer's Research: Merging Tissue Transparency with Next-Gen Neurotechnologies.
+40865328,2025,Medical image analysis,MSARAE: Multiscale adversarial regularized autoencoders for cortical network classification.
+40912535,2025,"Environmental pollution (Barking, Essex : 1987)",From disinfectant to neurodegeneration: Integrating machine learning and mendelian randomization reveals triclosan as a novel environmental risk factor for Alzheimer's disease.
+40965073,2025,Current Alzheimer research,Advancing Alzheimer's Disease Diagnosis Using VGG19 and XGBoost: A Neuroimaging-Based Method.
+41004907,2025,Neural networks : the official journal of the International Neural Network Society,MDSFD-Net: Alzheimer's disease diagnosis with missing modality via disentanglement learning and feature distillation.
+41066994,2025,Biosensors & bioelectronics,Robust detection of femtogram-level Alzheimer's biomarkers using machine learning-enhanced graphene biosensors.
+41134992,2025,Journal of Alzheimer's disease : JAD,Artificial intelligence-driven eye tracker models for Alzheimer's disease diagnosis: A systematic review and meta-analysis.
+41148242,2025,Acta microbiologica et immunologica Hungarica,Artificial intelligence in gut microbiome research: Toward predictive diagnostics for neurodegenerative disorders.
+41242442,2025,International journal of biological macromolecules,ATP6V1E1 and NDUFB5 identified as potential biomarkers for Alzheimer's disease through integrative analysis.
+41319778,2025,International journal of biological macromolecules,FA-Amy: An amyloid protein prediction model based on protein pre-trained large models and an attention-fusion strategy.
+41336035,2025,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Characterization of Hippocampal Local Field Potentials using Lyapunov Exponent Analysis and Unsupervised Machine Learning.
+41336726,2025,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Development of Neuroimaging-based Biomarkers for Early Detection of Alzheimer's Disease.
+41337029,2025,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,Leveraging Eye-Tracking Signals for Neurodegenerative Disease Classification with Deep Learning Models.
+41340885,2025,Medical image computing and computer-assisted intervention : MICCAI ... International Conference on Medical Image Computing and Computer-Assisted Intervention,Surface-based Multi-Axis Longitudinal Disentanglement Using Contrastive Learning for Alzheimer's Disease.
+41379647,2025,Analytical chemistry,Combining Retip Retention Time Prediction with High-Resolution Mass Spectrometry: A Systematic Analysis of
+41421688,2025,Journal of biomedical informatics,Beyond manual transcripts: Exploring the potential of automatic speech recognition errors in improving Alzheimer's disease detection.
+41478541,2025,Molecular and cellular neurosciences,Precision therapeutic strategies for Alzheimer's disease: Amyloid β-targeted foundations and multimodal next-generation approaches.

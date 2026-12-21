@@ -200,6 +200,16 @@ METHOD_LABEL = {
 }
 
 
+# panel D labels that would sit on the year axis or on each other: (dx, dy, align) in points
+LABEL_MOVE = {
+    ("transformers and large language models", "2021"): (10, 5, "left"),
+    ("graph neural networks", "2021"): (0, 11, "center"),
+    ("graph neural networks", "2024"): (0, 11, "center"),
+    ("graph neural networks", "2022"): (-5, 7, "right"),
+    ("transformers and large language models", "2022"): (5, -8, "left"),
+}
+
+
 def methods_by_year(ax, groups, top, counts=False):
     t = pd.read_csv(RESULTS / "methods_by_year.csv", dtype={"year": str})
     x = np.arange(len(YEARS))
@@ -210,8 +220,9 @@ def methods_by_year(ax, groups, top, counts=False):
         if counts:
             up = g == "graph neural networks"
             for i, (v, k) in enumerate(zip(d.pct, d.papers)):
-                ax.annotate(f"{v:.0f}% ({k})", (i, v), xytext=(0, 8 if up else -10),
-                            textcoords="offset points", ha="center", va="center", fontsize=6,
+                dx, dy, ha = LABEL_MOVE.get((g, YEARS[i]), (0, 8 if up else -10, "center"))
+                ax.annotate(f"{v:.0f}% ({k})", (i, v), xytext=(dx, dy),
+                            textcoords="offset points", ha=ha, va="center", fontsize=6,
                             color=GREY, zorder=4,
                             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
     n = t.drop_duplicates("year").set_index("year").loc[YEARS, "year_papers"]

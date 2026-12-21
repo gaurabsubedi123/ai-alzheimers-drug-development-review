@@ -140,6 +140,39 @@ def agreement_table(meta):
     return table.rename(index=ROUTE_NAMES | {"search2_both": "Search 2, both routes"})
 
 
+ROUND_FILES = {
+    "screen_results/results_filter_FINAL_30Oct.jsonl": "search 2, open access in PubMed Central",
+    "screen_results/results_filter_622.jsonl": "search 2, obtained by hand, round one",
+    "screen_results/results_filter_round2.jsonl": "search 2, obtained by hand, round two",
+}
+
+
+def retrieval_counts():
+    """Search 2 full texts by retrieval route (Methods 2.1, Figure 1 option B)."""
+    s2 = pmids(RAW / "search2_records.csv", "PMID")
+    unobtained = pmids(RAW / "unobtainable_126.csv", "pmid")
+    route = {}
+    with zipfile.ZipFile(RAW / "screen_results.zip") as z:
+        for name, label in ROUND_FILES.items():
+            route[label] = {
+                str(json.loads(line)["pmid"]) for line in z.read(name).decode().splitlines() if line.strip()
+            }
+    new = s2 - search1_kept()
+    pmc = route["search 2, open access in PubMed Central"]
+    r1 = route["search 2, obtained by hand, round one"]
+    r2 = route["search 2, obtained by hand, round two"]
+    final = set(papers(load(["Master_Comparison"])).pmid)
+    return {
+        "search 2 records not in search 1": len(new),
+        "search 2 open access": len(pmc),
+        "search 2 sought by hand": len(new - pmc),
+        "obtained by hand, round one": len(r1),
+        "sought in round two": len(new - pmc - r1),
+        "obtained by hand, round two": len(r2),
+        "final corpus found only by search 2": len(final - search1_kept()),
+    }
+
+
 def corpus_counts(truncated_at_screen, meta):
     final = set(papers(load(["Master_Comparison"])).pmid)
     cut_text = {p for p, m in meta.items() if "TRUNCATED" in str(m.get("source_level"))}
@@ -158,6 +191,7 @@ def main():
     counts = search_counts() | screen
     counts |= extraction_counts(kept | search1_kept(), meta)
     counts |= corpus_counts(truncated, meta)
+    counts |= retrieval_counts()
     flow = pd.DataFrame(counts.items(), columns=["step", "n"])
     flow.to_csv(RESULTS / "flow.csv", index=False)
     agreement_table(meta).to_csv(RESULTS / "screen_agreement.csv")

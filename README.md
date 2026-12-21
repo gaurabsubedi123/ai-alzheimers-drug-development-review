@@ -33,7 +33,7 @@ Python 3.10 or later.
 pip install -r requirements.txt
 cd analysis
 python dedup.py        # 2,294 records -> 2,249 papers (data/corpus_2249.xlsx)
-python counts.py       # levels, stages, years, methods -> results/numbers.csv, stages.csv, years.csv
+python counts.py       # levels, stages, years, methods -> results/numbers.csv, stages.csv, years.csv, methods_by_year.csv
 python categories.py   # targets, drugs, datasets, modalities, limitations, trial tasks -> one CSV per table
 python figures.py      # Figures 2 and 3 -> results/figures/
 python flow.py         # search, screen and extraction counts (Figure 1, S4)
@@ -54,7 +54,7 @@ computed numbers against the values quoted in the paper and in S4.
 | Table 1 | `counts.py` | `results/stages.csv` |
 | Table 2 | `categories.py` | `results/targets_top.csv` |
 | Table 3 | `categories.py` + `data/repurposing_trials.csv` | `results/repurposing_convergence.csv` |
-| Figure 2 | `figures.py` | `results/figures/figure2_papers_and_datasets.pdf` |
+| Figure 2 (panels A-D) | `figures.py` (C-D read `results/methods_by_year.csv`) | `results/figures/figure2_papers_and_datasets.pdf` |
 | Figure 3 | `figures.py` | `results/figures/figure3_targets_vs_pipeline.pdf` |
 | Numbers in the text | `counts.py`, `categories.py`, `handchecks.py`, `extval.py` | `results/numbers.csv`, `results/corrected_share.csv`, `results/extval.csv` |
 

@@ -185,12 +185,64 @@ def datasets_by_stage(ax):
     ax.axis("off")
 
 
+# method groups in Figure 2C-D: validated categorical slots 1-4
+METHOD_COLOR = {
+    "classical machine learning": "#257de0",
+    "deep learning": "#f47230",
+    "graph neural networks": "#00b894",
+    "transformers and large language models": "#f2a600",
+}
+METHOD_LABEL = {
+    "classical machine learning": "Classical machine learning",
+    "deep learning": "Deep learning (CNN, RNN, other networks)",
+    "graph neural networks": "Graph neural networks",
+    "transformers and large language models": "Transformers and large language models",
+}
+
+
+def methods_by_year(ax, groups, top, counts=False):
+    t = pd.read_csv(RESULTS / "methods_by_year.csv", dtype={"year": str})
+    x = np.arange(len(YEARS))
+    for g in groups:
+        d = t[t.group == g].set_index("year").loc[YEARS]
+        ax.plot(x, d.pct, color=METHOD_COLOR[g], lw=1.6, marker="o", ms=3.6,
+                markeredgecolor="white", markeredgewidth=0.8, zorder=3, label=METHOD_LABEL[g])
+        if counts:
+            up = g == "graph neural networks"
+            for i, (v, k) in enumerate(zip(d.pct, d.papers)):
+                ax.annotate(f"{v:.0f}% ({k})", (i, v), xytext=(0, 8 if up else -10),
+                            textcoords="offset points", ha="center", va="center", fontsize=6,
+                            color=GREY, zorder=4,
+                            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
+    n = t.drop_duplicates("year").set_index("year").loc[YEARS, "year_papers"]
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{y}\n(n = {k})" for y, k in zip(YEARS, n)], fontsize=6.5)
+    ax.set_ylim(0, top)
+    ax.set_xlim(-0.35, len(YEARS) - 0.65)
+    ax.grid(axis="y", color=GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", labelsize=6.5)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+
+
 def figure_2():
-    fig = plt.figure(figsize=(7.1, 3.7))
-    papers_by_year(fig.add_axes([0.075, 0.17, 0.37, 0.72]))
-    datasets_by_stage(fig.add_axes([0.665, 0.05, 0.325, 0.84]))
-    fig.text(0.005, 0.965, "A", fontsize=10, fontweight="bold", va="top")
-    fig.text(0.49, 0.965, "B", fontsize=10, fontweight="bold", va="top")
+    fig = plt.figure(figsize=(7.1, 7.0))
+    k = 3.7 / 7.0  # the original A-B layout, scaled into the top of the page
+    papers_by_year(fig.add_axes([0.075, 1 - k + 0.17 * k, 0.37, 0.72 * k]))
+    datasets_by_stage(fig.add_axes([0.665, 1 - k + 0.05 * k, 0.325, 0.84 * k]))
+    c = fig.add_axes([0.075, 0.13, 0.37, 0.27])
+    d = fig.add_axes([0.585, 0.13, 0.40, 0.27])
+    methods_by_year(c, list(METHOD_COLOR), 100)
+    methods_by_year(d, ["graph neural networks", "transformers and large language models"], 10, True)
+    c.set_ylabel("Original-research papers using the method (%)", fontsize=7)
+    d.set_ylabel("Papers (%), number in brackets", fontsize=7)
+    h, lab = c.get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=2, frameon=False, fontsize=7,
+               bbox_to_anchor=(0.5, 0.0))
+    for letter, xpos, ypos in [("A", 0.005, 1 - 0.035 * k), ("B", 0.49, 1 - 0.035 * k),
+                               ("C", 0.005, 0.44), ("D", 0.49, 0.44)]:
+        fig.text(xpos, ypos, letter, fontsize=10, fontweight="bold", va="top")
     return fig
 
 

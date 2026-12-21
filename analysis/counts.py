@@ -161,6 +161,28 @@ def method_numbers(x, res, N):
     graph_shares(sm, res, N)
 
 
+def methods_by_year(x, res):
+    """Share of original-research papers using each method group, by year (Figure 2C-D)."""
+    from robustness import GROUPS
+
+    groups = {
+        "classical machine learning": GROUPS["classical"],
+        "deep learning": GROUPS["deep"],
+        "graph neural networks": ["Graph neural network"],
+        "transformers and large language models": ["Transformer / LLM"],
+    }
+    fam = method_families(x).groupby("pmid").family.apply(set)
+    used = res.pmid.map(lambda p: fam.get(p, set()))
+    rows = []
+    for y in YEARS:
+        sel = used[res.year == y]
+        for name, members in groups.items():
+            k = int(sel.map(lambda s: bool(s & set(members))).sum())
+            rows.append({"year": y, "group": name, "papers": k, "year_papers": len(sel),
+                         "pct": round(100 * k / len(sel), 1)})
+    return pd.DataFrame(rows)
+
+
 def route_numbers(res, N):
     """The main finding within each search route."""
     route = pd.read_csv(DATA / "search_route.csv", dtype=str).set_index("pmid").route
@@ -183,6 +205,7 @@ def main():
     pd.Series(N, name="value").rename_axis("number").to_csv(RESULTS / "numbers.csv")
     stage_table(res).to_csv(RESULTS / "stages.csv", index=False)
     year_table(res).to_csv(RESULTS / "years.csv")
+    methods_by_year(x, res).to_csv(RESULTS / "methods_by_year.csv", index=False)
     for k, v in N.items():
         print(f"{k:45s} {v}")
 

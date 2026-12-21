@@ -45,8 +45,8 @@ python handchecks.py   # agreement with the hand checks, 95% intervals -> result
 python extval.py       # validation on a separate existing human cohort -> results/extval.csv
 ```
 
-Or open `notebooks/analysis.ipynb` and run all cells. The last two cells check the
-computed numbers against the values quoted in the paper and in S4.
+Or open `notebooks/analysis.ipynb` and run all cells. The last three check cells compare the
+computed numbers with the values quoted in the paper (including the full-text routes and the AI methods by year) and in S4.
 
 | Paper | Made by | Output |
 |---|---|---|
